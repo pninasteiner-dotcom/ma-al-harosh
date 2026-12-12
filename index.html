@@ -340,7 +340,7 @@ function fig(L,key='base',face){
     defs+=`<filter id="${u+g}k" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="${k}" intercept="${ic}"/><feFuncG type="linear" slope="${k}" intercept="${ic}"/><feFuncB type="linear" slope="${k}" intercept="${ic}"/></feComponentTransfer></filter>`;
     ls+=`<g mask="url(#${u+g})" style="isolation:isolate"><image href="${F}_shade.webp" ${sz} filter="url(#${u+g}k)"/><rect ${sz} fill="${f}" style="mix-blend-mode:multiply"/></g>`;
   });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="בובה בלוק"><defs>${defs}</defs><image href="${F}.webp" ${sz}/>${ls}${face?`<image href="figs/face_${face}.webp" x="96" y="135" width="131" height="131"/>`:''}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="בובה בלוק"><defs>${defs}</defs><image href="${F}.webp" ${sz}/>${ls}${face?`<image href="figs/face_${face}.webp" x="95" y="128" width="133" height="133"/>`:''}</svg>`;
 }
 const HEAD='<img src="figs/head.webp" alt="">';
 ['excited','confused','tired','happy','pleased'].forEach(m=>{const i=new Image();i.src='figs/face_'+m+'.webp';const j=new Image();j.src='figs/head_'+m+'.webp'});
@@ -377,7 +377,7 @@ let heroSeen=true,tt;const ovOpen=()=>!$('#ov').hidden;
 new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting}).observe($('#bub'));
 const MOOD={style:'happy',restyle:'excited',pick:'happy',print:'excited',pk:'excited',empty:'confused',nokind:'confused',full:'excited',done:'happy',like:'excited',nope:'tired',more:'pleased',reset:'confused',idle:'tired',show:'excited',fresh:'pleased'};
 let mood=null,mt,it0;
-function setMood(m){mood=m;clearTimeout(mt);if(m==='confused'||m==='tired')mt=setTimeout(()=>setMood('pleased'),6000);const f=$('#mirror svg');if(f){const o=f.querySelector('.face');if(o)o.remove();if(m)f.insertAdjacentHTML('beforeend',`<image class="face" href="figs/face_${m}.webp" x="96" y="135" width="131" height="131"/>`)}const h=`<img src="figs/head_${m||'happy'}.webp" alt="">`;['#av2','#av3','#av4'].forEach(q=>$(q).innerHTML=h)}
+function setMood(m){mood=m;clearTimeout(mt);if(m==='confused'||m==='tired')mt=setTimeout(()=>setMood('pleased'),6000);const f=$('#mirror svg');if(f){const o=f.querySelector('.face');if(o)o.remove();if(m)f.insertAdjacentHTML('beforeend',`<image class="face" href="figs/face_${m}.webp" x="95" y="128" width="133" height="133"/>`)}const h=`<img src="figs/head_${m||'happy'}.webp" alt="">`;['#av2','#av3','#av4'].forEach(q=>$(q).innerHTML=h)}
 function idle(){clearTimeout(it0);it0=setTimeout(()=>{if(!ovOpen()&&$('#dlg').hidden)say('idle')},28000)}
 function say(k,x){idle();setMood(MOOD[k]||null);const t=rnd(LINES[k]).replace('{x}',x||'');$('#bub').textContent=t;$('#obub').textContent=t;$('#sbub').textContent=t;if(!heroSeen&&!ovOpen()){$('#tt').textContent=t;const el=$('#toast');el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}}
 
