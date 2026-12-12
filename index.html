@@ -49,6 +49,8 @@ h1{font-size:clamp(28px,min(4.2vw,6vh),48px);color:var(--berry)}
 .gh{fill:var(--ghost);stroke:var(--gl);stroke-width:1.3;stroke-dasharray:4 4}
 .lbl{font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;color:var(--mut);margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip.oc{display:inline-flex;align-items:center;gap:6px;border-style:dashed}.chip.oc svg{width:17px;flex:none}.chip.oc[aria-pressed=true]{border-style:solid;background:var(--berry);border-color:var(--berry);color:#fff}
+.csep{width:2px;align-self:stretch;margin:6px 2px;background:var(--line);border-radius:2px;flex:none}
 .lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.lrow .lbl{margin:0}
 .rst{display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:999px;border:0;background:none;color:var(--mut);font-size:14px}.rst svg{width:17px}.rst:hover{color:var(--ink)}
 .chip{min-height:40px;padding:6px 15px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:500}
@@ -352,7 +354,7 @@ const KEY='kisui-taste-v1';
 let mem={w:{},likes:0,styles:[]};
 try{const m=JSON.parse(localStorage.getItem(KEY));if(m&&m.w)mem=Object.assign(mem,m)}catch(e){}
 const save=()=>{try{mem.styles=[...state.styles];localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
-const state={items:{top:null,skirt:null,scarf:null},styles:new Set(mem.styles||[]),dress:null,open:null,looks:[],shown:new Set()};
+const state={occ:null,items:{top:null,skirt:null,scarf:null},styles:new Set(mem.styles||[]),dress:null,open:null,looks:[],shown:new Set()};
 const valid=sp=>!!sp&&(sp.type==='color'||(!!sp.kind&&sp.cs.length>0));
 
 /* ---------- speech ---------- */
@@ -370,12 +372,14 @@ like:['נכון שאני יפה בזה?','רשמתי. פעם הבאה זה עו�
 nope:['בסדר, מורידה את זה בבושה','צודקת. לא עלינו'],
 more:['יש לי עוד בארון, רגע...','עוד סבב? אני לא מתעייפת'],
 reset:['שכחתי הכל. נעים להכיר!'],
+occday:['יום־יום? נוח, שיקי ובלי מאמץ','קליל ליום־יום, הולך!'],
+occfest:['חגיגי! מוציאה את התכשיטים','אירוע? אני כבר מתרגשת'],
 show:['זה הלוק שלך! מושלמת','וואו. צלמי מסך ורוצי לארון','הנה את, בדיוק כמו שדמיינתי'],
 fresh:['דף חדש! במה מתחילות?','מתחילות מחדש. תלבישי אותי'],
 idle:['אני עומדת פה כבר שעה... נבחר משהו?','זזזז... אה! אני ערה. בחרי צבע?','הרגליים שלי נרדמו. פריט אחד ונתחיל?']};
 let heroSeen=true,tt;const ovOpen=()=>!$('#ov').hidden;
 new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting}).observe($('#bub'));
-const MOOD={style:'happy',restyle:'excited',pick:'happy',print:'excited',pk:'excited',empty:'confused',nokind:'confused',full:'excited',done:'happy',like:'excited',nope:'tired',more:'pleased',reset:'confused',idle:'tired',show:'excited',fresh:'pleased'};
+const MOOD={style:'happy',restyle:'excited',pick:'happy',print:'excited',pk:'excited',empty:'confused',nokind:'confused',full:'excited',done:'happy',like:'excited',nope:'tired',more:'pleased',reset:'confused',idle:'tired',occday:'happy',occfest:'excited',show:'excited',fresh:'pleased'};
 let mood=null,mt,it0;
 function setMood(m){mood=m;clearTimeout(mt);if(m==='confused'||m==='tired')mt=setTimeout(()=>setMood('pleased'),6000);const f=$('#mirror svg');if(f){const o=f.querySelector('.face');if(o)o.remove();if(m)f.insertAdjacentHTML('beforeend',`<image class="face" href="figs/face_${m}.webp" x="95" y="128" width="133" height="133"/>`)}const h=`<img src="figs/head_${m||'happy'}.webp" alt="">`;['#av2','#av3','#av4'].forEach(q=>$(q).innerHTML=h)}
 function idle(){clearTimeout(it0);it0=setTimeout(()=>{if(!ovOpen()&&$('#dlg').hidden)say('idle')},28000)}
@@ -386,7 +390,12 @@ const chev=`<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentCol
 const swBg=sp=>{if(!sp)return'';if(sp.type==='color')return`background:${sp.c.h}`;const hs=sp.cs.length?sp.cs.map(c=>c.h):(sp.kind?PK(sp.kind).def:['#ff6b3d','#f6df4a','#2949c8']);return`background:conic-gradient(${hs.map((h,i)=>`${h} ${i/hs.length*100}% ${(i+1)/hs.length*100}%`).join(',')})`};
 const desc=sp=>{if(!sp)return'';const f=sp.fab?' · '+FK(sp.fab).n:'';if(sp.type==='color')return sp.c.n+f;return(sp.kind?'הדפס '+PK(sp.kind).n:'הדפס')+f};
 const label=s=>s!=='top'||state.dress===null?LBL[s]:state.dress?'שמלה':'חולצה';
-function renderStyles(){const h=STYLES.map(([k,n])=>`<button class="chip" data-a="sty" data-k="${k}" aria-pressed="${state.styles.has(k)}">${n}</button>`).join('');$('#styles').innerHTML=h;$('#ostyles').innerHTML=h}
+const OCC={day:{n:'יום־יום',st:{tonal:1,neutral:1.2,earth:1.1,analog:.8,ppick:.6,plow:.4,triad:-.6},pr:{stripes:1,dots:.8,ditsy:.8,geo:.6,plaid:.8,leopard:-.4,snake:-.6},cl:['שחור','פחם','אפור עכבר','אפור בהיר','לבן','שמנת','בז׳','חול','טאופ','קאמל','מוקה','ג׳ינס','כחול נייבי','זית','חאקי','מרווה','חרדל','חמרה','ורוד עתיק','תכלת'],neg:['זהב','כסף','שמפניה','פוקסיה']},
+fest:{n:'חגיגי',st:{tonal:.9,pop:.9,comp:.6,pastel:.7,plead:.6,pmix:.3,earth:-.6},pr:{paisley:.8,floral:1,abstract:.6,snake:.7,leopard:.5,plaid:-.8,stripes:-.4},cl:['זהב','כסף','שמפניה','בורדו','יין','אמרלד','ירוק בקבוק','כחול רויאל','קובלט','חציל','שזיף','סגול','פוקסיה','מג׳נטה','ורוד פודרה','שחור','לבן','שמנת','כחול חצות','אדום'],neg:['חאקי','ג׳ינס','טאופ','אפור עכבר']}};
+const sunI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const sparkI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l1 2.6 2.6 1-2.6 1L19 22l-1-2.4-2.6-1 2.6-1z"/></svg>';
+function occBonus(L){const O=OCC[state.occ];if(!O)return 0;let b=(O.st[L.st.id]||0)*1.3;L.rec.forEach(s=>{const sp=L.items[s];if(sp.type==='print'){b+=(O.pr[sp.kind]||0)*.8;sp.cs.forEach(c=>{if(O.cl.includes(c.n))b+=.15})}else{if(O.cl.includes(sp.c.n))b+=.6;if(O.neg.includes(sp.c.n))b-=.8}});return b}
+function renderStyles(){const oc=Object.entries(OCC).map(([k,o])=>`<button class="chip oc" data-a="occ" data-k="${k}" aria-pressed="${state.occ===k}">${k==='day'?sunI:sparkI}${o.n}</button>`).join('')+'<span class="csep" aria-hidden="true"></span>';const h=oc+STYLES.map(([k,n])=>`<button class="chip" data-a="sty" data-k="${k}" aria-pressed="${state.styles.has(k)}">${n}</button>`).join('');$('#styles').innerHTML=h;$('#ostyles').innerHTML=h}
 function printPanel(s,sp){
   const hs=sp.cs.map(c=>c.h);
   return `<div class="pp"><p class="pq">איזה הדפס?</p><div class="pks">${PRINTS.map(p=>`<button class="pk ${sp.kind===p.k?'sel':''}" data-a="pk" data-s="${s}" data-k="${p.k}" aria-pressed="${sp.kind===p.k}"><svg viewBox="0 0 44 44" aria-hidden="true"><defs>${patDef('pv'+s+p.k,p.k,hs)}</defs><rect width="44" height="44" fill="url(#pv${s+p.k})"/></svg>${p.n}</button>`).join('')}</div>
@@ -463,7 +472,7 @@ const ST=[
 function pickFab(s,sp,tags,af){const ok=FAB.filter(f=>f.s.includes(s)&&(sp.type!=='print'||PRINTABLE.includes(f.k)));return ok.map(f=>[f.k,f.tags.filter(t=>tags.includes(t)||state.styles.has(t)).length*.7+Math.max(-4,Math.min(4,mem.w['fab:'+f.k]||0))*.5+(af.includes(f.k)?-.5:0)+Math.random()*1.5]).sort((a,b)=>b[1]-a[1])[0][0]}
 const key=sp=>sp.type==='color'?'c'+sp.c.id:'p'+sp.kind+sp.cs.map(c=>c.id).join('.');
 function feats(L){const f=['s:'+L.st.id];L.rec.forEach(s=>{const sp=L.items[s];if(sp.type==='color')f.push('c:'+sp.c.n);else{f.push('p:'+sp.kind);sp.cs.forEach(c=>f.push('c:'+c.n))}if(sp.fab)f.push('fab:'+sp.fab)});L.tags.forEach(t=>f.push('t:'+t));return[...new Set(f)]}
-function score(L){let m=0;L.st.tags.forEach(t=>{if(state.styles.has(t))m+=1.5});L.tags.forEach(t=>{if(state.styles.has(t))m+=.35});let w=0;L.feats.forEach(f=>{w+=Math.max(-4,Math.min(4,mem.w[f]||0))});return m+w*.45+(L.rec.some(s=>L.items[s].type==='print')?.9:0)+Math.random()*1.3}
+function score(L){let m=0;L.st.tags.forEach(t=>{if(state.styles.has(t))m+=1.5});L.tags.forEach(t=>{if(state.styles.has(t))m+=.35});let w=0;L.feats.forEach(f=>{w+=Math.max(-4,Math.min(4,mem.w[f]||0))});return m+w*.45+occBonus(L)+(L.rec.some(s=>L.items[s].type==='print')?.9:0)+Math.random()*1.3}
 
 function build(more,restyle){
   const it=state.items,lk=SLOTS.filter(s=>valid(it[s]));
@@ -561,6 +570,7 @@ document.addEventListener('click',e=>{
   else if(a==='pk'){sp.kind=b.dataset.k;track('בחירת הדפס',{פריט:LBL[s],הדפס:PK(sp.kind).n});say('pk',PK(sp.kind).n)}
   else if(a==='pc'){const i=sp.cs.findIndex(x=>x.id===c.id);if(i>=0)sp.cs.splice(i,1);else if(sp.cs.length<5)sp.cs.push(c)}
   else if(a==='clr'){it[s]=null;if(s==='top')state.dress=null}
+  else if(a==='occ'){const k=b.dataset.k;state.occ=state.occ===k?null:k;renderStyles();if(typeof track==='function'&&state.occ)track('אירוע',{אירוע:OCC[k].n});if(ovOpen()){say('restyle');build(false,true)}else if(state.occ)say(k==='day'?'occday':'occfest');return}
   else if(a==='sty'){const k=b.dataset.k;state.styles.has(k)?state.styles.delete(k):state.styles.add(k);save();renderStyles();if(ovOpen()){say('restyle');build(false,true)}else if(state.styles.has(k)){say('style');track('סגנון',{סגנון:STYLES.find(x=>x[0]===k)[1]})}return}
   else if(a==='back'){closeOv();return}
   else if(a==='ostyle'){const o=$('#ost');o.hidden=!o.hidden;b.setAttribute('aria-expanded',!o.hidden);return}
