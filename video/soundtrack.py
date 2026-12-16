@@ -106,31 +106,31 @@ def tone(t, k, octave=2):
 
 # ---------------- intro: pad + sparse woodblock pulse (waiting) ----------------
 TI = D['T_INTRO']
-place(music, 0.0, pad([48, 52, 55, 59], TI - 0.1, att=1.5), 1.0)
-x = 2.7
-while x < TI - 0.3:
-    place(music, x, wood(84, .35)); x += 0.75
 
 # ---------------- field section: accelerating groove ----------------
 ARP = [0, 2, 1, 3, 2, 4, 3, 1]
 for i, s in enumerate(scenes):
     t0, dur, tier = s['start'], s['dur'], s['tier']
     beat = dur / 4; ch = CHORDS[PROG[i % 4]]
+    lvl = i  # layers enter one by one: marimba -> +shaker -> +bass -> +kick -> +snap -> full
+    gain = 0.55 + 0.45 * min(1, i / 8)
     for b in range(4):
         tb = t0 + b * beat
-        if tier == 'fast' or b in (0, 2):
-            place(music, tb, kick(.9))
-        if b in (1, 3):
-            place(music, tb, snap(.8))
-        sub = 2 if tier == 'slow' else 4
-        for h in range(sub):
-            place(music, tb + h * beat / sub, shaker(.9 if h % 2 == 0 else .55))
-        if b in (0, 2):
-            place(music, tb, bass(ch[0] - 12, beat * 2))
+        if lvl >= 3 and (tier == 'fast' or b in (0, 2)):
+            place(music, tb, kick(.9 * gain))
+        if lvl >= 4 and b in (1, 3):
+            place(music, tb, snap(.8 * gain))
+        if lvl >= 1:
+            sub = 2 if tier == 'slow' else 4
+            for h in range(sub):
+                place(music, tb + h * beat / sub, shaker((.9 if h % 2 == 0 else .55) * gain))
+        if lvl >= 2 and b in (0, 2):
+            place(music, tb, bass(ch[0] - 12, beat * 2), gain)
         for h in range(2):
             k = ARP[(b * 2 + h) % 8]
-            place(music, tb + h * beat / 2, mar(ch[k % 3] + 24 + 12 * (k // 3)), .55)
-    place(music, t0, pad([n + 12 for n in ch], dur + .1, att=.2, rel=.2), .7)
+            place(music, tb + h * beat / 2, mar(ch[k % 3] + 24 + 12 * (k // 3)), .55 * gain)
+    if lvl >= 6:
+        place(music, t0, pad([n + 12 for n in ch], dur + .1, att=.2, rel=.2), .7)
 
 
 def q8(t):
@@ -148,7 +148,7 @@ for e in D['events']:
     infield = scenes[0]['start'] <= t < D['T_CHAOS']
     tq = q8(t) if infield else t
     if k == 'hop':
-        place(fx, t, mar(43 if not e.get('small') else 48), .9)
+        place(fx, t, mar(43 if not e.get('small') else 48, .45) * np.exp(-tt(.45) / .12), .65)
     elif k == 'knock':
         place(fx, t, wood(72, 1.2)); place(fx, t, mar(60), .5)
     elif k == 'wobble':
@@ -159,17 +159,14 @@ for e in D['events']:
         for j, n in enumerate(notes):
             place(fx, t + j * .1, mar(n), .55)
     elif k == 'narr':
-        place(fx, t, mar(55), .45); place(fx, t + .02, mar(64), .3)
+        pass
     elif k == 'breath':  # pad swell in, then out
         d = e['d']; tb = tt(d)
         env = np.where(tb < 1.2, np.sin(np.pi / 2 * tb / 1.2) ** 2, np.clip(1 - (tb - 1.25) / .7, 0, 1) ** 2 * (tb > 1.2))
-        sw = sum(np.sin(2 * np.pi * hz(n) * tb) for n in (60, 64, 67, 71))
-        place(fx, t, .07 * sw * env)
-        place(fx, t + 1.2, mar(72), .3)
+        n = band(rng.standard_normal(len(tb)), 250, 2200)
+        place(fx, t, .2 * n / np.abs(n).max() * env)
     elif k == 'brace':  # low tremolo while bracing for the question
-        x = 0.0
-        while x < e['d']:
-            place(fx, t + x, mar(43), .22 * min(1, x / .4 + .3)); x += .11
+        pass
     elif k == 'morph':  # quick arpeggio up the current chord = the egg changing shape
         sp = {'slow': .07, 'medium': .055, 'fast': .04}[e['tier']]
         for j in range(3):
