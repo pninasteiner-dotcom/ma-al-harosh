@@ -162,6 +162,35 @@ for e in D['events']:
         d = e['d']; tb = tt(d); n = band(noise(d), 200, 2500)
         env = np.where(tb < 1.15, np.sin(np.pi / 2 * tb / 1.15) ** 2, np.clip(1 - (tb - 1.2) / 0.75, 0, 1) ** 2 * (tb > 1.2))
         place(sfx, t, 0.22 * n / np.abs(n).max() * env)
+    elif k == 'hop':
+        g = 0.5 if e.get('small') else 0.8
+        tb = tt(0.18); place(sfx, t, g * 0.7 * np.sin(2 * np.pi * np.cumsum(120 + 260 * np.exp(-tb / 0.03)) / SR) * np.exp(-tb / 0.06))
+        place(sfx, t - 0.12, blip(300, 620, 0.12), 0.35 * g)
+    elif k == 'knock':
+        # hollow eggshell knock: resonant tone + click
+        tb = tt(0.16)
+        tone = sum(a * np.sin(2 * np.pi * f * tb) for f, a in ((720, 1), (1530, .5), (2410, .25))) * np.exp(-tb / 0.03)
+        place(sfx, t, 0.9 * tone / 1.75); place(sfx, t, click(0.9, 1500, 6000, 0.02))
+        tb2 = tt(0.25); place(sfx, t, 0.6 * np.sin(2 * np.pi * 95 * tb2) * np.exp(-tb2 / 0.05))
+    elif k == 'wobble':
+        tb = tt(0.6); f = 260 * (1 + 0.18 * np.sin(2 * np.pi * 11 * tb) * np.exp(-tb / 0.25))
+        place(sfx, t, 0.35 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tb / 0.2))
+    elif k == 'speak':
+        base = 520 if e.get('p') else 380
+        for j, (dt, m) in enumerate(((0, 1), (0.09, 1.25), (0.17, 1.1), (0.26, 1.4))):
+            place(sfx, t + dt, blip(base * m, base * m * 1.15, 0.08), 0.45)
+    elif k == 'morph':
+        d = {'slow': .45, 'medium': .32, 'fast': .2}[e['tier']]
+        place(sfx, t, whoosh(d, 250, 3500), 0.3); place(sfx, t + d * 0.5, blip(260, 780, d * 0.7), 0.35)
+    elif k == 'gulp':
+        place(sfx, t, blip(500 + 25 * e['i'], 180, 0.11), 0.6)
+    elif k == 'crack':
+        place(sfx, t, click(1.0, 1500, 9000, 0.05)); place(sfx, t + 0.02, click(0.7, 3000, 12000, 0.08))
+        place(sfx, t + 0.05, click(0.4, 800, 5000, 0.04))
+    elif k == 'lid':
+        place(sfx, t, whoosh(0.4, 600, 6000), 0.4); place(sfx, t, blip(400, 900, 0.25), 0.4)
+    elif k == 'empty':
+        place(sfx, t, pluck(84, 0.35, 0.8)); place(sfx, t + 0.35, pluck(79, 0.25, 0.8))
     elif k == 'whoosh':
         d = {'slow': .35, 'medium': .28, 'fast': .18}[e['tier']]; place(sfx, t - d * 0.4, whoosh(d, 300, 4000), 0.35)
     elif k == 'shutter':
@@ -195,7 +224,7 @@ for e in D['events']:
     elif k == 'key':
         place(sfx, t, click(0.5, 1800, 7000, 0.02))
     elif k == 'chalk':
-        tb = tt(0.12); place(sfx, t, 0.08 * np.sin(2 * np.pi * (2600 + 400 * tb) * tb) * np.sin(np.pi * tb / 0.12) + click(0.2, 3000, 9000, 0.12))
+        tb = tt(0.12); place(sfx, t, 0.08 * np.sin(2 * np.pi * (2600 + 400 * tb) * tb) * np.sin(np.pi * tb / 0.12)); place(sfx, t, click(0.2, 3000, 9000, 0.12))
     elif k == 'chaos':
         d = e['d']
         # riser
@@ -221,8 +250,8 @@ for e in D['events']:
         place(sfx, t, piano(36, 3.0, 0.7) + piano(43, 3.0, 0.35))
 
 # intro: soft pad + waiting clock ticks
-place(music, 0.3, pad([48, 52, 55, 59], 10.2), 1.2)
-x = 1.2
+place(music, 0.0, pad([48, 52, 55, 59], 11.8), 1.0)
+x = 3.2
 while x < D['T_INTRO'] - 0.2:
     place(music, x, click(0.25, 3500, 9000, 0.015)); x += 0.75
 
