@@ -1,0 +1,583 @@
+{
+ "events": [
+  {
+   "t": 0.3,
+   "type": "pop",
+   "p": 0
+  },
+  {
+   "t": 1.25,
+   "type": "bubble",
+   "p": 0
+  },
+  {
+   "t": 3.4,
+   "type": "send",
+   "p": 1
+  },
+  {
+   "t": 5.45,
+   "type": "breath",
+   "d": 1.9
+  },
+  {
+   "t": 7.5,
+   "type": "bubble",
+   "p": 0
+  },
+  {
+   "t": 8.4,
+   "type": "bubble",
+   "p": 1
+  },
+  {
+   "t": 10.4,
+   "type": "whoosh",
+   "tier": "slow"
+  },
+  {
+   "t": 10.75,
+   "type": "pop"
+  },
+  {
+   "t": 11.45,
+   "type": "pop",
+   "p": 1
+  },
+  {
+   "t": 12.15,
+   "type": "shutter"
+  },
+  {
+   "t": 13.4,
+   "type": "whoosh",
+   "tier": "slow"
+  },
+  {
+   "t": 14,
+   "type": "pop",
+   "p": 0
+  },
+  {
+   "t": 14.18,
+   "type": "pop",
+   "p": 1
+  },
+  {
+   "t": 14.36,
+   "type": "pop",
+   "p": 2
+  },
+  {
+   "t": 16.4,
+   "type": "whoosh",
+   "tier": "slow"
+  },
+  {
+   "t": 16.75,
+   "type": "pencil",
+   "d": 2.05
+  },
+  {
+   "t": 19.4,
+   "type": "whoosh",
+   "tier": "slow"
+  },
+  {
+   "t": 19.75,
+   "type": "pop"
+  },
+  {
+   "t": 20.05,
+   "type": "pop",
+   "p": 2
+  },
+  {
+   "t": 20.3,
+   "type": "swish"
+  },
+  {
+   "t": 22.4,
+   "type": "whoosh",
+   "tier": "medium"
+  },
+  {
+   "t": 22.8,
+   "type": "swish"
+  },
+  {
+   "t": 23.35,
+   "type": "tick"
+  },
+  {
+   "t": 23.4,
+   "type": "tick"
+  },
+  {
+   "t": 23.45,
+   "type": "tick"
+  },
+  {
+   "t": 24.4,
+   "type": "whoosh",
+   "tier": "medium"
+  },
+  {
+   "t": 24.7,
+   "type": "brush",
+   "d": 1.1
+  },
+  {
+   "t": 25.85,
+   "type": "drop"
+  },
+  {
+   "t": 26.4,
+   "type": "whoosh",
+   "tier": "medium"
+  },
+  {
+   "t": 27.017,
+   "type": "boing",
+   "k": 1
+  },
+  {
+   "t": 27.55,
+   "type": "boing",
+   "k": 2
+  },
+  {
+   "t": 28.083,
+   "type": "boing",
+   "k": 3
+  },
+  {
+   "t": 28.4,
+   "type": "whoosh",
+   "tier": "medium"
+  },
+  {
+   "t": 28.9,
+   "type": "click"
+  },
+  {
+   "t": 29.067,
+   "type": "click"
+  },
+  {
+   "t": 29.233,
+   "type": "click"
+  },
+  {
+   "t": 29.4,
+   "type": "click"
+  },
+  {
+   "t": 29.567,
+   "type": "click"
+  },
+  {
+   "t": 29.733,
+   "type": "click"
+  },
+  {
+   "t": 29.9,
+   "type": "click"
+  },
+  {
+   "t": 30.067,
+   "type": "click"
+  },
+  {
+   "t": 30.233,
+   "type": "click"
+  },
+  {
+   "t": 30.4,
+   "type": "whoosh",
+   "tier": "medium"
+  },
+  {
+   "t": 30.7,
+   "type": "pop",
+   "p": 0
+  },
+  {
+   "t": 30.98,
+   "type": "pop",
+   "p": 1
+  },
+  {
+   "t": 31.26,
+   "type": "pop",
+   "p": 2
+  },
+  {
+   "t": 31.65,
+   "type": "ding"
+  },
+  {
+   "t": 32.4,
+   "type": "whoosh",
+   "tier": "medium"
+  },
+  {
+   "t": 32.98,
+   "type": "thump"
+  },
+  {
+   "t": 33.35,
+   "type": "tick"
+  },
+  {
+   "t": 34.4,
+   "type": "whoosh",
+   "tier": "fast"
+  },
+  {
+   "t": 34.8,
+   "type": "fold"
+  },
+  {
+   "t": 35.6,
+   "type": "whoosh",
+   "tier": "fast"
+  },
+  {
+   "t": 36.4,
+   "type": "mouse"
+  },
+  {
+   "t": 36.8,
+   "type": "whoosh",
+   "tier": "fast"
+  },
+  {
+   "t": 37.18,
+   "type": "key"
+  },
+  {
+   "t": 37.25,
+   "type": "key"
+  },
+  {
+   "t": 37.32,
+   "type": "key"
+  },
+  {
+   "t": 37.39,
+   "type": "key"
+  },
+  {
+   "t": 37.46,
+   "type": "key"
+  },
+  {
+   "t": 37.53,
+   "type": "key"
+  },
+  {
+   "t": 38,
+   "type": "whoosh",
+   "tier": "fast"
+  },
+  {
+   "t": 38.42,
+   "type": "pop",
+   "p": 1
+  },
+  {
+   "t": 38.6,
+   "type": "swish"
+  },
+  {
+   "t": 39.2,
+   "type": "whoosh",
+   "tier": "fast"
+  },
+  {
+   "t": 39.58,
+   "type": "chalk"
+  },
+  {
+   "t": 39.72,
+   "type": "chalk"
+  },
+  {
+   "t": 39.86,
+   "type": "chalk"
+  },
+  {
+   "t": 40.4,
+   "type": "chaos",
+   "d": 2.6000000000000014
+  },
+  {
+   "t": 43,
+   "type": "cut"
+  },
+  {
+   "t": 46.3,
+   "type": "lownote"
+  },
+  {
+   "t": 50.2,
+   "type": "slogan"
+  },
+  {
+   "t": 50.5,
+   "type": "dot",
+   "i": 0
+  },
+  {
+   "t": 50.56,
+   "type": "dot",
+   "i": 1
+  },
+  {
+   "t": 50.62,
+   "type": "dot",
+   "i": 2
+  },
+  {
+   "t": 50.68,
+   "type": "dot",
+   "i": 3
+  },
+  {
+   "t": 50.74,
+   "type": "dot",
+   "i": 4
+  },
+  {
+   "t": 50.8,
+   "type": "dot",
+   "i": 5
+  },
+  {
+   "t": 50.86,
+   "type": "dot",
+   "i": 6
+  },
+  {
+   "t": 50.92,
+   "type": "dot",
+   "i": 7
+  },
+  {
+   "t": 50.98,
+   "type": "dot",
+   "i": 8
+  },
+  {
+   "t": 51.04,
+   "type": "dot",
+   "i": 9
+  },
+  {
+   "t": 51.1,
+   "type": "dot",
+   "i": 10
+  },
+  {
+   "t": 51.16,
+   "type": "dot",
+   "i": 11
+  },
+  {
+   "t": 51.22,
+   "type": "dot",
+   "i": 12
+  },
+  {
+   "t": 51.28,
+   "type": "dot",
+   "i": 13
+  },
+  {
+   "t": 51.34,
+   "type": "dot",
+   "i": 14
+  },
+  {
+   "t": 54,
+   "type": "fall",
+   "i": 0
+  },
+  {
+   "t": 54.09,
+   "type": "fall",
+   "i": 1
+  },
+  {
+   "t": 54.18,
+   "type": "fall",
+   "i": 2
+  },
+  {
+   "t": 54.27,
+   "type": "fall",
+   "i": 3
+  },
+  {
+   "t": 54.36,
+   "type": "fall",
+   "i": 4
+  },
+  {
+   "t": 54.45,
+   "type": "fall",
+   "i": 5
+  },
+  {
+   "t": 54.54,
+   "type": "fall",
+   "i": 6
+  },
+  {
+   "t": 54.63,
+   "type": "fall",
+   "i": 7
+  },
+  {
+   "t": 54.72,
+   "type": "fall",
+   "i": 8
+  },
+  {
+   "t": 54.81,
+   "type": "fall",
+   "i": 9
+  },
+  {
+   "t": 54.9,
+   "type": "fall",
+   "i": 10
+  },
+  {
+   "t": 54.99,
+   "type": "fall",
+   "i": 11
+  },
+  {
+   "t": 55.08,
+   "type": "fall",
+   "i": 12
+  },
+  {
+   "t": 55.17,
+   "type": "fall",
+   "i": 13
+  },
+  {
+   "t": 55.26,
+   "type": "fall",
+   "i": 14
+  },
+  {
+   "t": 55.8,
+   "type": "end"
+  }
+ ],
+ "scenes": [
+  {
+   "k": "photo",
+   "start": 10.4,
+   "dur": 3,
+   "tier": "slow"
+  },
+  {
+   "k": "design",
+   "start": 13.4,
+   "dur": 3,
+   "tier": "slow"
+  },
+  {
+   "k": "drawing",
+   "start": 16.4,
+   "dur": 3,
+   "tier": "slow"
+  },
+  {
+   "k": "illus",
+   "start": 19.4,
+   "dur": 3,
+   "tier": "slow"
+  },
+  {
+   "k": "type",
+   "start": 22.4,
+   "dur": 2,
+   "tier": "medium"
+  },
+  {
+   "k": "callig",
+   "start": 24.4,
+   "dur": 2,
+   "tier": "medium"
+  },
+  {
+   "k": "anim",
+   "start": 26.4,
+   "dur": 2,
+   "tier": "medium"
+  },
+  {
+   "k": "stop",
+   "start": 28.4,
+   "dur": 2,
+   "tier": "medium"
+  },
+  {
+   "k": "story",
+   "start": 30.4,
+   "dur": 2,
+   "tier": "medium"
+  },
+  {
+   "k": "brand",
+   "start": 32.4,
+   "dur": 2,
+   "tier": "medium"
+  },
+  {
+   "k": "pack",
+   "start": 34.4,
+   "dur": 1.2,
+   "tier": "fast"
+  },
+  {
+   "k": "ui",
+   "start": 35.6,
+   "dur": 1.2,
+   "tier": "fast"
+  },
+  {
+   "k": "web",
+   "start": 36.800000000000004,
+   "dur": 1.2,
+   "tier": "fast"
+  },
+  {
+   "k": "tArt",
+   "start": 38.00000000000001,
+   "dur": 1.2,
+   "tier": "fast"
+  },
+  {
+   "k": "tVC",
+   "start": 39.20000000000001,
+   "dur": 1.2,
+   "tier": "fast"
+  }
+ ],
+ "T_INTRO": 10.4,
+ "T_CHAOS": 40.40000000000001,
+ "T_WHITE": 43.000000000000014,
+ "T_CONF": 44.000000000000014,
+ "T_CONF2": 46.30000000000001,
+ "T_SLOG": 50.20000000000002,
+ "T_SLOG2": 53.100000000000016,
+ "T_CREDIT": 55.80000000000002,
+ "T_END": 58.500000000000014
+}
