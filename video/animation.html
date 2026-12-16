@@ -81,25 +81,25 @@ function body(r,color,o){o=Object.assign({x:960,y:470,sx:1,sy:1,rot:0,alpha:1,sh
 /* ---------- professions ---------- */
 const PREFIX='אני יכולה';
 const FIELDS=[
- {k:'photo', end:'להיות צלמת.',          shape:'camera',col:C.yellow,dur:3.0},
- {k:'design',end:'להיות מעצבת גרפית.',   shape:'circle',col:C.red,   dur:3.0},
- {k:'drawing',end:'להעביר סדנאות רישום.',shape:'egg',   col:C.white, dur:3.0},
- {k:'illus', end:'להיות מאיירת.',        shape:'egg',   col:C.white, dur:3.0},
- {k:'type',  end:'לעצב פונטים.',         shape:'dot',   col:C.ink,   dur:2.0},
- {k:'callig',end:'להיות קליגרפית.',      shape:'drop',  col:C.ink,   dur:2.0},
- {k:'anim',  end:'להיות אנימטורית.',     shape:'egg',   col:C.yellow,dur:2.0},
- {k:'stop',  end:'ליצור סטופמושן.',      shape:'egg',   col:C.blue,  dur:2.0},
- {k:'story', end:'להיות קריאייטיב.',     shape:'bulb',  col:C.yellow,dur:2.0},
- {k:'brand', end:'למתג חברות.',          shape:'stamp', col:C.red,   dur:2.0},
+ {k:'photo', end:'להיות צלמת.',          shape:'camera',col:C.yellow,dur:2.6},
+ {k:'design',end:'להיות מעצבת גרפית.',   shape:'circle',col:C.red,   dur:2.6},
+ {k:'drawing',end:'להעביר סדנאות רישום.',shape:'egg',   col:C.white, dur:2.6},
+ {k:'illus', end:'להיות מאיירת.',        shape:'egg',   col:C.white, dur:2.6},
+ {k:'type',  end:'לעצב פונטים.',         shape:'dot',   col:C.ink,   dur:1.8},
+ {k:'callig',end:'להיות קליגרפית.',      shape:'drop',  col:C.ink,   dur:1.8},
+ {k:'anim',  end:'להיות אנימטורית.',     shape:'egg',   col:C.yellow,dur:1.8},
+ {k:'stop',  end:'ליצור סטופמושן.',      shape:'egg',   col:C.blue,  dur:1.8},
+ {k:'story', end:'להתעסק בקריאייטיב.',     shape:'bulb',  col:C.yellow,dur:1.8},
+ {k:'brand', end:'למתג חברות.',          shape:'stamp', col:C.red,   dur:1.8},
  {k:'pack',  end:'לעצב אריזות.',         shape:'hex',   col:C.orange,dur:1.2},
  {k:'ui',    end:'לעצב UI/UX.',          shape:'pill',  col:C.blue,  dur:1.2},
  {k:'web',   end:'לבנות אתרים.',         shape:'window',col:C.white, dur:1.2},
  {k:'tArt',  end:'להיות מורה לאומנות.',  shape:'canvas',col:C.white, dur:1.2},
  {k:'tVC',   end:'ללמד תקשורת חזותית.',  shape:'board', col:C.ink,   dur:1.2},
 ];
-let cur=12.0;
+let cur=15.5;
 FIELDS.forEach(f=>{f.start=cur;f.tier=f.dur>=3?'slow':f.dur>=2?'medium':'fast';f.mi={slow:.5,medium:.32,fast:.22}[f.tier];f.mo={slow:.38,medium:.26,fast:.16}[f.tier];cur+=f.dur;});
-const T_FIELDS=12.0,T_CHAOS=cur,T_SIL=T_CHAOS+2.4,T_CONF=T_SIL+1.0,T_CONF2=T_CONF+2.3,T_SLOG=T_CONF+5.8,T_SLOG2=T_SLOG+3.0,T_CREDIT=T_SLOG+5.4,T_END=T_SLOG+8.2;
+const T_FIELDS=15.5,T_CHAOS=cur,T_SIL=T_CHAOS+2.2,T_CONF=T_SIL+0.8,T_CONF2=T_CONF+2.3,T_SLOG=T_CONF+5.6,T_SLOG2=T_SLOG+3.0,T_CREDIT=T_SLOG+5.2,T_END=T_SLOG+7.6;
 
 // per-field extra drawing. called inside body transform (origin = body centre) with a = detail alpha 0..1, lt = local time
 const DET={
@@ -117,9 +117,9 @@ type(a,lt){const g=eOC(a),s=eOB(a);
     save();ctx.globalAlpha=clamp(h);ctx.beginPath();ctx.moveTo(-160,-190);ctx.lineTo(-50,-270);stroke(C.red,3);restore();circ(-50,-270,12*h);fill(C.red);}},
 _cp:null,
 callig(a,lt,f){if(!DET._cp){const P=[];for(let k=0;k<=300;k++){const s=k/300;P.push([270-540*s+115*Math.sin(4*Math.PI*s),-140*Math.sin(2*Math.PI*s)+40*Math.cos(4*Math.PI*s)-20]);}DET._cp=P;}
-  const P=DET._cp,q=eIOC(seg(lt,.4,1.45)),n=Math.floor(q*300);save();ctx.globalAlpha=a;ctx.fillStyle=C.ink;
+  const P=DET._cp,q=eIOC(seg(lt,.35,1.25)),n=Math.floor(q*300);save();ctx.globalAlpha=a;ctx.fillStyle=C.ink;
   for(let i=0;i<n;i++){const A=P[i],B=P[i+1];poly([[A[0]+17,A[1]-17],[B[0]+17,B[1]-17],[B[0]-17,B[1]+17],[A[0]-17,A[1]+17]]);ctx.fill();}
-  const d=eOB(seg(lt,1.45,1.65));if(d>0){circ(P[300][0]-60,P[300][1]+70,24*d);fill(C.red);}restore();},
+  const d=eOB(seg(lt,1.25,1.4));if(d>0){circ(P[300][0]-60,P[300][1]+70,24*d);fill(C.red);}restore();},
 story(a,lt){save();ctx.globalAlpha=a;[[110,30],[140,24],[170,22]].forEach(([y,h],i)=>{rr(-lerp(70,58,i/2),y,lerp(140,116,i/2),h-6,8);fill(C.grey);});
   const pul=.6+.4*Math.sin(lt*14);for(let i=0;i<9;i++){const an=-Math.PI/2+(i-4)*.36;const r0=205,r1=205+55*eOB(a)*pul;ctx.beginPath();ctx.moveTo(Math.cos(an)*r0,-45+Math.sin(an)*r0);ctx.lineTo(Math.cos(an)*r1,-45+Math.sin(an)*r1);stroke(C.yellow,10);}
   ctx.beginPath();ctx.moveTo(-40,40);ctx.lineTo(-40,-20);ctx.quadraticCurveTo(0,-70,40,-20);ctx.lineTo(40,40);stroke(C.white,9);restore();},
@@ -146,20 +146,22 @@ function sketch(q,alpha,pencil){const n=Math.floor(q*(SK.length-1));if(n<1)retur
 /* ---------- sound cues ---------- */
 // intro acting
 const ME0=740,ASK0=1105;
-ev(.35,'hop');ev(.82,'hop');ev(1.3,'hop',{last:1});
+ev(.35,'hop');ev(.82,'hop');ev(1.3,'hop',{last:1});ev(.9,'narr');
 ev(1.95,'knock');ev(2.3,'knock');ev(2.0,'wobble');ev(2.35,'wobble');
-ev(2.75,'speak');ev(4.45,'hop',{small:1});ev(4.55,'speak',{p:1});ev(6.2,'breath',{d:2.0});
-ev(8.45,'hop',{small:1});ev(8.5,'speak');ev(9.35,'speak');
-ev(11.15,'hop');ev(11.5,'hop');ev(11.6,'hop',{small:1});ev(11.85,'hop');
+ev(2.75,'speak');ev(4.3,'narr');ev(4.45,'breath',{d:2.0});
+ev(6.5,'narr');ev(6.65,'hop',{small:1});ev(6.75,'speak',{p:1});
+ev(8.6,'narr');ev(9.0,'brace',{d:1.6});
+ev(10.95,'hop',{small:1});ev(11.0,'speak');ev(11.8,'speak');
+ev(14.35,'hop');ev(14.75,'hop');ev(14.8,'hop',{small:1});ev(15.15,'hop');
 FIELDS.forEach(f=>{const S=f.start,a=(dt,t,x)=>ev(S+dt,t,x);a(0,'morph',{tier:f.tier});
   switch(f.k){
    case 'photo':a(1.0,'pop',{p:1});a(1.65,'shutter');break;
    case 'design':a(.55,'pop',{p:0});a(.7,'pop',{p:1});a(.85,'pop',{p:2});break;
-   case 'drawing':a(.4,'pencil',{d:2.1});break;
+   case 'drawing':a(.2,'pencil',{d:f.dur-.75});break;
    case 'illus':a(.45,'pop');a(.7,'pop',{p:2});a(.95,'swish');break;
    case 'type':a(.32,'swish');a(.8,'tick');a(.85,'tick');a(.9,'tick');break;
-   case 'callig':a(.4,'brush',{d:1.05});a(1.45,'drop');break;
-   case 'anim':[0,1,2].forEach(k=>a(.32+(k+.5)/3*1.42,'boing',{k:k+1}));break;
+   case 'callig':a(.35,'brush',{d:.9});a(1.25,'drop');break;
+   case 'anim':[0,1,2].forEach(k=>a(f.mi+k/3*(f.dur-f.mo-f.mi),'boing',{k:k+1}));break;
    case 'stop':for(let i=2;i<11;i++)a(i/6,'click');break;
    case 'story':a(.45,'ding');break;
    case 'brand':a(.32,'thump');a(.95,'tick');break;
@@ -178,36 +180,43 @@ function hopX(t,t0,t1,x0,x1,n,h){const p=seg(t,t0,t1);if(t<t0||t>t1)return{x:t<t
   const land=Math.min(v,1-v);const sq=land<.12?1-land/.12:0;return{x:lerp(x0,x1,eIOC(p)),y:-h*4*v*(1-v),sx:1+.12*sq,sy:1-.14*sq};}
 function drawIntro(t){
   ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  const sp=(ts,d)=>t>ts&&t<ts+d?Math.sin((t-ts)/d*Math.PI*4)*.035*(1-(t-ts)/d):0;
   // ---- asker (blue) ----
   let A={x:2200,y:0,sx:1,sy:1,rot:0};
-  if(t<1.75){const h=hopX(t,.1,1.75,2150,ASK0,3,120);A=Object.assign(A,h);}
-  else if(t<11.1){A.x=ASK0;
+  if(t<1.75){A=Object.assign(A,hopX(t,.1,1.75,2150,ASK0,3,120));}
+  else if(t<14.35){A.x=ASK0;
     A.rot=-.4*Math.max(bump(t,1.78,1.95,2.08),bump(t,2.12,2.3,2.45));
-    const sp=(ts,d)=>t>ts&&t<ts+d?Math.sin((t-ts)/d*Math.PI*4)*.035*(1-(t-ts)/d):0;
-    A.sy=1+sp(2.75,.6)+sp(8.5,.5)+sp(9.35,.7);A.sx=2-A.sy;
-    const hh=hopX(t,8.3,8.6,ASK0,ASK0,1,40);if(t>8.3&&t<8.6){A.y=hh.y;A.sy*=hh.sy;A.sx*=hh.sx;}
-    A.rot+=-.06*bump(t,9.3,9.6,10.9); // curious tilt
-  }else{const h=hopX(t,11.1,12.0,ASK0,2250,2,140);A=Object.assign(A,h);}
+    A.sy=1+sp(2.75,.6)+sp(11.0,.5)+sp(11.8,.7);A.sx=2-A.sy;
+    if(t>10.85&&t<11.15){const h=hopX(t,10.85,11.15,ASK0,ASK0,1,40);A.y=h.y;A.sy*=h.sy;A.sx*=h.sx;}
+    A.rot+=-.07*bump(t,11.8,12.1,14.2);
+  }else A=Object.assign(A,hopX(t,14.35,15.3,ASK0,2250,2,140));
   // ---- me (white) ----
   let M={x:ME0,y:0,sx:1,sy:1,rot:0};
   const wob=tc=>t>tc?Math.exp(-(t-tc)*4.5)*Math.sin((t-tc)*24):0;
   M.rot=-.11*(wob(1.95)+wob(2.3));
-  if(t>4.35&&t<4.7){const h=hopX(t,4.35,4.7,ME0,ME0,1,45);M.y=h.y;M.sx=h.sx;M.sy=h.sy;}
-  // breath
-  const inh=eIOC(seg(t,6.25,7.45)),exh=eIOC(seg(t,7.5,8.2));const br=inh*(1-exh);M.sx*=1+.16*br;M.sy*=1+.2*br;
-  if(t>11.35){const h=hopX(t,11.35,12.0,ME0,960,1,120);M.x=h.x;M.y=h.y;M.sx=h.sx;M.sy=h.sy;}
+  const inh=eIOC(seg(t,4.5,5.7)),exh=eIOC(seg(t,5.75,6.45));const br=inh*(1-exh);M.sx*=1+.16*br;M.sy*=1+.2*br;
+  if(t>6.6&&t<6.95){const h=hopX(t,6.6,6.95,ME0,ME0,1,45);M.y=h.y;M.sx*=h.sx;M.sy*=h.sy;}
+  M.sy*=1+sp(6.75,.6);M.sx*=1-sp(6.75,.6);
+  // bracing for the next question: crouch + tremble
+  const brc=bump(t,9.0,9.5,14.6);if(brc>0){M.sy*=1-.1*brc;M.sx*=1+.06*brc;M.rot+=Math.sin(t*55)*.012*brc;}
+  if(t>14.65){const h=hopX(t,14.65,15.45,ME0,960,1,120);M.x=h.x;M.y=h.y;M.sx=h.sx;M.sy=h.sy;M.rot=0;}
   body(SH.egg,C.blue,{x:A.x,y:470+A.y,sx:A.sx,sy:A.sy,rot:A.rot});
   body(SH.egg,C.white,{x:M.x,y:470+M.y,sx:M.sx,sy:M.sy,rot:M.rot});
-  // ---- lines ----
-  const fo=1-seg(t,5.9,6.2),fo2=1-seg(t,10.9,11.2);
-  const ap=(a,b)=>eOB(seg(t,a,b));
-  const say=(s,x,y,a,al)=>{if(a<=0)return;save();ctx.translate(x,y);const k=clamp(a,0,1.2);ctx.scale(lerp(.7,1,k),lerp(.7,1,k));txt(s,0,0,66,700,C.ink,'center',clamp(a*1.5)*al);restore();};
-  if(t>2.7)say('מה את לומדת?',ASK0,130,ap(2.75,3.05),fo);
-  if(t>4.5)say('תקשורת חזותית.',ME0,215,ap(4.55,4.85),fo);
-  if(t>8.4)say('מגניב.',ASK0,140,ap(8.5,8.8),fo2);
-  if(t>9.3)say('אבל מה עושים עם זה אחר כך?',ASK0,225,ap(9.35,9.65),fo2);
+  // ---- dialogue: one speaker at a time, colour + pointer = who speaks ----
+  const say=(s,x,y,col,a,al,ptr)=>{if(a<=0||al<=0)return;save();ctx.globalAlpha=clamp(a*1.5)*al;ctx.translate(x,y);const k=clamp(a,0,1.2);ctx.scale(lerp(.7,1,k),lerp(.7,1,k));
+    txt(s,0,0,66,700,col,'center');if(ptr){poly([[-16,46],[16,46],[0,70]]);fill(col);}restore();};
+  const ap=(a,b)=>eOB(seg(t,a,b)),fade=(a,b)=>1-seg(t,a,b);
+  if(t>2.7)say('מה את לומדת?',ASK0,175,C.blue,ap(2.75,3.05),fade(6.3,6.55),1);
+  if(t>6.7)say('תקשורת חזותית.',ME0,195,C.ink,ap(6.75,7.05),fade(10.6,10.85),1);
+  if(t>10.9)say('מגניב.',ASK0,95,C.blue,ap(11.0,11.3),fade(14.1,14.35),0);
+  if(t>11.75)say('אבל מה עושים עם זה אחר כך?',ASK0,175,C.blue,ap(11.8,12.1),fade(14.1,14.35),1);
+  // ---- written narration (inner voice, same plain font as the confession) ----
+  const narr=(s,a,b)=>{const al=eOC(seg(t,a,a+.35))*(1-seg(t,b-.3,b));if(al>0)txt(s,W/2,890,54,400,'#000','center',al,'PlainSerif');};
+  narr('כששואלים אותי מה אני לומדת,',.9,4.2);
+  narr('אני לוקחת נשימה עמוקה,',4.3,6.45);
+  narr('עונה,',6.5,8.5);
+  narr('ומכינה את עצמי לשאלה השנואה הבאה...',8.6,10.9);
 }
-
 /* ---------- fields ---------- */
 function lineLayout(end){const wp=tw(PREFIX,84,400),sp=tw(' ',84,400),we=tw(end,84,900);const total=wp+sp+we;const right=W/2+total/2;return{right,endRight:right-wp-sp};}
 function drawLine(prefixRight,end,endRight,ea,yo){

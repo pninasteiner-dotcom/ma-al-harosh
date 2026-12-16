@@ -14,6 +14,10 @@
    "last": 1
   },
   {
+   "t": 0.9,
+   "type": "narr"
+  },
+  {
    "t": 1.95,
    "type": "knock"
   },
@@ -34,602 +38,619 @@
    "type": "speak"
   },
   {
+   "t": 4.3,
+   "type": "narr"
+  },
+  {
    "t": 4.45,
-   "type": "hop",
-   "small": 1
-  },
-  {
-   "t": 4.55,
-   "type": "speak",
-   "p": 1
-  },
-  {
-   "t": 6.2,
    "type": "breath",
    "d": 2
   },
   {
-   "t": 8.45,
+   "t": 6.5,
+   "type": "narr"
+  },
+  {
+   "t": 6.65,
    "type": "hop",
    "small": 1
   },
   {
-   "t": 8.5,
-   "type": "speak"
+   "t": 6.75,
+   "type": "speak",
+   "p": 1
   },
   {
-   "t": 9.35,
-   "type": "speak"
+   "t": 8.6,
+   "type": "narr"
   },
   {
-   "t": 11.15,
-   "type": "hop"
+   "t": 9,
+   "type": "brace",
+   "d": 1.6
   },
   {
-   "t": 11.5,
-   "type": "hop"
-  },
-  {
-   "t": 11.6,
+   "t": 10.95,
    "type": "hop",
    "small": 1
   },
   {
-   "t": 11.85,
+   "t": 11,
+   "type": "speak"
+  },
+  {
+   "t": 11.8,
+   "type": "speak"
+  },
+  {
+   "t": 14.35,
    "type": "hop"
   },
   {
-   "t": 12,
+   "t": 14.75,
+   "type": "hop"
+  },
+  {
+   "t": 14.8,
+   "type": "hop",
+   "small": 1
+  },
+  {
+   "t": 15.15,
+   "type": "hop"
+  },
+  {
+   "t": 15.5,
    "type": "morph",
-   "tier": "slow"
+   "tier": "medium"
   },
   {
-   "t": 13,
+   "t": 16.5,
    "type": "pop",
    "p": 1
   },
   {
-   "t": 13.65,
+   "t": 17.15,
    "type": "shutter"
   },
   {
-   "t": 15,
+   "t": 18.1,
    "type": "morph",
-   "tier": "slow"
+   "tier": "medium"
   },
   {
-   "t": 15.55,
+   "t": 18.65,
    "type": "pop",
    "p": 0
   },
   {
-   "t": 15.7,
+   "t": 18.8,
    "type": "pop",
    "p": 1
   },
   {
-   "t": 15.85,
+   "t": 18.95,
    "type": "pop",
    "p": 2
   },
   {
-   "t": 18,
+   "t": 20.7,
    "type": "morph",
-   "tier": "slow"
+   "tier": "medium"
   },
   {
-   "t": 18.4,
+   "t": 20.9,
    "type": "pencil",
-   "d": 2.1
+   "d": 1.85
   },
   {
-   "t": 21,
+   "t": 23.3,
    "type": "morph",
-   "tier": "slow"
+   "tier": "medium"
   },
   {
-   "t": 21.45,
+   "t": 23.75,
    "type": "pop"
   },
   {
-   "t": 21.7,
+   "t": 24,
    "type": "pop",
    "p": 2
   },
   {
-   "t": 21.95,
+   "t": 24.25,
    "type": "swish"
   },
   {
-   "t": 24,
+   "t": 25.9,
    "type": "morph",
-   "tier": "medium"
+   "tier": "fast"
   },
   {
-   "t": 24.32,
+   "t": 26.22,
    "type": "swish"
   },
   {
-   "t": 24.8,
+   "t": 26.7,
    "type": "tick"
   },
   {
-   "t": 24.85,
+   "t": 26.75,
    "type": "tick"
   },
   {
-   "t": 24.9,
+   "t": 26.8,
    "type": "tick"
   },
   {
-   "t": 26,
+   "t": 27.7,
    "type": "morph",
-   "tier": "medium"
+   "tier": "fast"
   },
   {
-   "t": 26.4,
+   "t": 28.05,
    "type": "brush",
-   "d": 1.05
+   "d": 0.9
   },
   {
-   "t": 27.45,
+   "t": 28.95,
    "type": "drop"
   },
   {
-   "t": 28,
+   "t": 29.5,
    "type": "morph",
-   "tier": "medium"
+   "tier": "fast"
   },
   {
-   "t": 28.557,
+   "t": 29.72,
    "type": "boing",
    "k": 1
   },
   {
-   "t": 29.03,
+   "t": 30.193,
    "type": "boing",
    "k": 2
   },
   {
-   "t": 29.503,
+   "t": 30.667,
    "type": "boing",
    "k": 3
   },
   {
-   "t": 30,
+   "t": 31.3,
    "type": "morph",
-   "tier": "medium"
+   "tier": "fast"
   },
   {
-   "t": 30.333,
+   "t": 31.633,
    "type": "click"
   },
   {
-   "t": 30.5,
+   "t": 31.8,
    "type": "click"
   },
   {
-   "t": 30.667,
+   "t": 31.967,
    "type": "click"
   },
   {
-   "t": 30.833,
+   "t": 32.133,
    "type": "click"
   },
   {
-   "t": 31,
+   "t": 32.3,
    "type": "click"
   },
   {
-   "t": 31.167,
+   "t": 32.467,
    "type": "click"
   },
   {
-   "t": 31.333,
+   "t": 32.633,
    "type": "click"
   },
   {
-   "t": 31.5,
+   "t": 32.8,
    "type": "click"
   },
   {
-   "t": 31.667,
+   "t": 32.967,
    "type": "click"
   },
   {
-   "t": 32,
+   "t": 33.1,
    "type": "morph",
-   "tier": "medium"
+   "tier": "fast"
   },
   {
-   "t": 32.45,
+   "t": 33.55,
    "type": "ding"
   },
   {
-   "t": 34,
+   "t": 34.9,
    "type": "morph",
-   "tier": "medium"
+   "tier": "fast"
   },
   {
-   "t": 34.32,
+   "t": 35.22,
    "type": "thump"
   },
   {
-   "t": 34.95,
+   "t": 35.85,
    "type": "tick"
   },
   {
-   "t": 36,
+   "t": 36.7,
    "type": "morph",
    "tier": "fast"
   },
   {
-   "t": 36.25,
+   "t": 36.95,
    "type": "fold"
   },
   {
-   "t": 37.2,
+   "t": 37.9,
    "type": "morph",
    "tier": "fast"
   },
   {
-   "t": 37.82,
+   "t": 38.52,
    "type": "mouse"
   },
   {
-   "t": 38.4,
+   "t": 39.1,
    "type": "morph",
    "tier": "fast"
   },
   {
-   "t": 38.72,
+   "t": 39.42,
    "type": "key"
   },
   {
-   "t": 38.78,
+   "t": 39.48,
    "type": "key"
   },
   {
-   "t": 38.84,
-   "type": "key"
-  },
-  {
-   "t": 38.9,
-   "type": "key"
-  },
-  {
-   "t": 38.96,
-   "type": "key"
-  },
-  {
-   "t": 39.02,
+   "t": 39.54,
    "type": "key"
   },
   {
    "t": 39.6,
+   "type": "key"
+  },
+  {
+   "t": 39.66,
+   "type": "key"
+  },
+  {
+   "t": 39.72,
+   "type": "key"
+  },
+  {
+   "t": 40.3,
    "type": "morph",
    "tier": "fast"
   },
   {
-   "t": 39.95,
+   "t": 40.65,
    "type": "pop",
    "p": 1
   },
   {
-   "t": 40.15,
+   "t": 40.85,
    "type": "swish"
   },
   {
-   "t": 40.8,
+   "t": 41.5,
    "type": "morph",
    "tier": "fast"
   },
   {
-   "t": 41.1,
+   "t": 41.8,
    "type": "chalk"
   },
   {
-   "t": 41.23,
+   "t": 41.93,
    "type": "chalk"
   },
   {
-   "t": 41.36,
+   "t": 42.06,
    "type": "chalk"
   },
   {
-   "t": 42,
+   "t": 42.7,
    "type": "chaos",
-   "d": 2.3999999999999986
+   "d": 2.200000000000003
   },
   {
-   "t": 44.4,
+   "t": 44.9,
    "type": "cut"
   },
   {
-   "t": 47.7,
+   "t": 48,
    "type": "lownote"
   },
   {
-   "t": 51.2,
+   "t": 51.3,
    "type": "slogan"
   },
   {
-   "t": 51.5,
+   "t": 51.6,
    "type": "dot",
    "i": 0
   },
   {
-   "t": 53.28,
+   "t": 53.38,
    "type": "gulp",
    "i": 0
   },
   {
-   "t": 51.56,
+   "t": 51.66,
    "type": "dot",
    "i": 1
   },
   {
-   "t": 53.34,
+   "t": 53.44,
    "type": "gulp",
    "i": 1
   },
   {
-   "t": 51.62,
+   "t": 51.72,
    "type": "dot",
    "i": 2
   },
   {
-   "t": 53.4,
+   "t": 53.5,
    "type": "gulp",
    "i": 2
   },
   {
-   "t": 51.68,
+   "t": 51.78,
    "type": "dot",
    "i": 3
   },
   {
-   "t": 53.46,
+   "t": 53.56,
    "type": "gulp",
    "i": 3
   },
   {
-   "t": 51.74,
+   "t": 51.84,
    "type": "dot",
    "i": 4
   },
   {
-   "t": 53.52,
+   "t": 53.62,
    "type": "gulp",
    "i": 4
   },
   {
-   "t": 51.8,
+   "t": 51.9,
    "type": "dot",
    "i": 5
   },
   {
-   "t": 53.58,
+   "t": 53.68,
    "type": "gulp",
    "i": 5
   },
   {
-   "t": 51.86,
+   "t": 51.96,
    "type": "dot",
    "i": 6
   },
   {
-   "t": 53.64,
+   "t": 53.74,
    "type": "gulp",
    "i": 6
   },
   {
-   "t": 51.92,
+   "t": 52.02,
    "type": "dot",
    "i": 7
   },
   {
-   "t": 53.7,
+   "t": 53.8,
    "type": "gulp",
    "i": 7
   },
   {
-   "t": 51.98,
+   "t": 52.08,
    "type": "dot",
    "i": 8
   },
   {
-   "t": 53.76,
+   "t": 53.86,
    "type": "gulp",
    "i": 8
   },
   {
-   "t": 52.04,
+   "t": 52.14,
    "type": "dot",
    "i": 9
   },
   {
-   "t": 53.82,
+   "t": 53.92,
    "type": "gulp",
    "i": 9
   },
   {
-   "t": 52.1,
+   "t": 52.2,
    "type": "dot",
    "i": 10
   },
   {
-   "t": 53.88,
+   "t": 53.98,
    "type": "gulp",
    "i": 10
   },
   {
-   "t": 52.16,
+   "t": 52.26,
    "type": "dot",
    "i": 11
   },
   {
-   "t": 53.94,
+   "t": 54.04,
    "type": "gulp",
    "i": 11
   },
   {
-   "t": 52.22,
+   "t": 52.32,
    "type": "dot",
    "i": 12
   },
   {
-   "t": 54,
+   "t": 54.1,
    "type": "gulp",
    "i": 12
   },
   {
-   "t": 52.28,
+   "t": 52.38,
    "type": "dot",
    "i": 13
   },
   {
-   "t": 54.06,
+   "t": 54.16,
    "type": "gulp",
    "i": 13
   },
   {
-   "t": 52.34,
+   "t": 52.44,
    "type": "dot",
    "i": 14
   },
   {
-   "t": 54.12,
+   "t": 54.22,
    "type": "gulp",
    "i": 14
   },
   {
-   "t": 54.7,
+   "t": 54.8,
    "type": "crack",
    "i": 0
   },
   {
-   "t": 55,
+   "t": 55.1,
    "type": "crack",
    "i": 1
   },
   {
-   "t": 55.3,
+   "t": 55.4,
    "type": "crack",
    "i": 2
   },
   {
-   "t": 55.7,
+   "t": 55.8,
    "type": "lid"
   },
   {
-   "t": 56.15,
+   "t": 56.25,
    "type": "empty"
   },
   {
-   "t": 57,
+   "t": 56.9,
    "type": "end"
   }
  ],
  "scenes": [
   {
    "k": "photo",
-   "start": 12,
-   "dur": 3,
-   "tier": "slow"
+   "start": 15.5,
+   "dur": 2.6,
+   "tier": "medium"
   },
   {
    "k": "design",
-   "start": 15,
-   "dur": 3,
-   "tier": "slow"
+   "start": 18.1,
+   "dur": 2.6,
+   "tier": "medium"
   },
   {
    "k": "drawing",
-   "start": 18,
-   "dur": 3,
-   "tier": "slow"
+   "start": 20.700000000000003,
+   "dur": 2.6,
+   "tier": "medium"
   },
   {
    "k": "illus",
-   "start": 21,
-   "dur": 3,
-   "tier": "slow"
+   "start": 23.300000000000004,
+   "dur": 2.6,
+   "tier": "medium"
   },
   {
    "k": "type",
-   "start": 24,
-   "dur": 2,
-   "tier": "medium"
+   "start": 25.900000000000006,
+   "dur": 1.8,
+   "tier": "fast"
   },
   {
    "k": "callig",
-   "start": 26,
-   "dur": 2,
-   "tier": "medium"
+   "start": 27.700000000000006,
+   "dur": 1.8,
+   "tier": "fast"
   },
   {
    "k": "anim",
-   "start": 28,
-   "dur": 2,
-   "tier": "medium"
+   "start": 29.500000000000007,
+   "dur": 1.8,
+   "tier": "fast"
   },
   {
    "k": "stop",
-   "start": 30,
-   "dur": 2,
-   "tier": "medium"
+   "start": 31.300000000000008,
+   "dur": 1.8,
+   "tier": "fast"
   },
   {
    "k": "story",
-   "start": 32,
-   "dur": 2,
-   "tier": "medium"
+   "start": 33.10000000000001,
+   "dur": 1.8,
+   "tier": "fast"
   },
   {
    "k": "brand",
-   "start": 34,
-   "dur": 2,
-   "tier": "medium"
+   "start": 34.900000000000006,
+   "dur": 1.8,
+   "tier": "fast"
   },
   {
    "k": "pack",
-   "start": 36,
+   "start": 36.7,
    "dur": 1.2,
    "tier": "fast"
   },
   {
    "k": "ui",
-   "start": 37.2,
+   "start": 37.900000000000006,
    "dur": 1.2,
    "tier": "fast"
   },
   {
    "k": "web",
-   "start": 38.400000000000006,
+   "start": 39.10000000000001,
    "dur": 1.2,
    "tier": "fast"
   },
   {
    "k": "tArt",
-   "start": 39.60000000000001,
+   "start": 40.30000000000001,
    "dur": 1.2,
    "tier": "fast"
   },
   {
    "k": "tVC",
-   "start": 40.80000000000001,
+   "start": 41.500000000000014,
    "dur": 1.2,
    "tier": "fast"
   }
  ],
- "T_INTRO": 12,
- "T_CHAOS": 42.000000000000014,
- "T_WHITE": 44.40000000000001,
- "T_CONF": 45.40000000000001,
- "T_CONF2": 47.70000000000001,
- "T_SLOG": 51.20000000000001,
- "T_SLOG2": 54.20000000000001,
- "T_CREDIT": 56.60000000000001,
- "T_END": 59.400000000000006
+ "T_INTRO": 15.5,
+ "T_CHAOS": 42.70000000000002,
+ "T_WHITE": 44.90000000000002,
+ "T_CONF": 45.70000000000002,
+ "T_CONF2": 48.000000000000014,
+ "T_SLOG": 51.30000000000002,
+ "T_SLOG2": 54.30000000000002,
+ "T_CREDIT": 56.50000000000002,
+ "T_END": 58.90000000000002
 }

@@ -162,6 +162,12 @@ for e in D['events']:
         d = e['d']; tb = tt(d); n = band(noise(d), 200, 2500)
         env = np.where(tb < 1.15, np.sin(np.pi / 2 * tb / 1.15) ** 2, np.clip(1 - (tb - 1.2) / 0.75, 0, 1) ** 2 * (tb > 1.2))
         place(sfx, t, 0.22 * n / np.abs(n).max() * env)
+    elif k == 'narr':
+        place(sfx, t, pluck(67, 0.25, 0.9)); place(sfx, t + 0.04, pluck(74, 0.15, 0.9))
+    elif k == 'brace':
+        d = e['d']; tb = tt(d); n = band(noise(d), 120, 900)
+        place(sfx, t, 0.10 * n / np.abs(n).max() * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * tb)) * np.minimum(1, tb / 0.3) * np.minimum(1, (d - tb) / 0.3))
+        tb2 = tt(d); place(music, t, 0.06 * np.sin(2 * np.pi * 55 * tb2) * np.minimum(1, tb2 / 0.4) * np.minimum(1, (d - tb2) / 0.3))
     elif k == 'hop':
         g = 0.5 if e.get('small') else 0.8
         tb = tt(0.18); place(sfx, t, g * 0.7 * np.sin(2 * np.pi * np.cumsum(120 + 260 * np.exp(-tb / 0.03)) / SR) * np.exp(-tb / 0.06))
@@ -250,7 +256,7 @@ for e in D['events']:
         place(sfx, t, piano(36, 3.0, 0.7) + piano(43, 3.0, 0.35))
 
 # intro: soft pad + waiting clock ticks
-place(music, 0.0, pad([48, 52, 55, 59], 11.8), 1.0)
+place(music, 0.0, pad([48, 52, 55, 59], 15.3), 1.0)
 x = 3.2
 while x < D['T_INTRO'] - 0.2:
     place(music, x, click(0.25, 3500, 9000, 0.015)); x += 0.75
