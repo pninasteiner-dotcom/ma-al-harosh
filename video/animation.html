@@ -99,7 +99,7 @@ const FIELDS=[
 ];
 let cur=15.5;
 FIELDS.forEach(f=>{f.start=cur;f.tier=f.dur>=3?'slow':f.dur>=2?'medium':'fast';f.mi={slow:.5,medium:.32,fast:.22}[f.tier];f.mo={slow:.38,medium:.26,fast:.16}[f.tier];cur+=f.dur;});
-const T_FIELDS=15.5,T_CHAOS=cur,T_SIL=T_CHAOS+2.2,T_CONF=T_SIL+0.8,T_CONF2=T_CONF+2.3,T_SLOG=T_CONF+5.6,T_SLOG2=T_SLOG+3.0,T_CREDIT=T_SLOG+5.2,T_END=T_SLOG+7.6;
+const T_FIELDS=15.5,T_CHAOS=cur,T_SIL=T_CHAOS+2.2,T_CONF=T_SIL+0.8,T_CONF2=T_CONF+2.3,T_SLOG=T_CONF+5.2,T_SLOG2=T_SLOG+3.0,T_CREDIT=T_SLOG+5.6,T_END=T_SLOG+8.2;
 
 // per-field extra drawing. called inside body transform (origin = body centre) with a = detail alpha 0..1, lt = local time
 const DET={
@@ -173,7 +173,7 @@ FIELDS.forEach(f=>{const S=f.start,a=(dt,t,x)=>ev(S+dt,t,x);a(0,'morph',{tier:f.
   }});
 ev(T_CHAOS,'chaos',{d:T_SIL-T_CHAOS});ev(T_SIL,'cut');ev(T_CONF2,'lownote');ev(T_SLOG,'slogan');
 for(let i=0;i<15;i++){ev(T_SLOG+.3+i*.06,'dot',{i});ev(T_SLOG+1.7+i*.06+.38,'gulp',{i});}
-ev(T_SLOG2+.5,'crack',{i:0});ev(T_SLOG2+.8,'crack',{i:1});ev(T_SLOG2+1.1,'crack',{i:2});ev(T_SLOG2+1.5,'lid');ev(T_SLOG2+1.95,'empty');ev(T_CREDIT+.4,'end');
+ev(T_SLOG2+.5,'crack',{i:0});ev(T_SLOG2+.8,'crack',{i:1});ev(T_SLOG2+1.1,'crack',{i:2});ev(T_SLOG2+1.5,'lid');ev(T_SLOG2+1.95,'empty');ev(T_CREDIT+.6,'end');
 
 /* ---------- intro ---------- */
 function hopX(t,t0,t1,x0,x1,n,h){const p=seg(t,t0,t1);if(t<t0||t>t1)return{x:t<t0?x0:x1,y:0,sx:1,sy:1};const u=p*n,v=u-Math.floor(u);
@@ -293,8 +293,24 @@ function drawConfess(t){
   if(t>=T_CONF2)txt('זה שגם לי באמת אין מושג.',W/2,910,56,400,'#000','center',1,'PlainSerif');
 }
 const ZZ=(()=>{const P=[];for(let i=0;i<=9;i++){P.push([-190+i*42,-35+(i%2?-24:20)]);}return P;})();
+const LOGO=new Image();LOGO.src='logo.png';
 function drawSlogan(lt){
   ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  const L0=T_CREDIT-T_SLOG;const X=eIOC(seg(lt,L0-.1,L0+.35));
+  if(X<1){save();ctx.globalAlpha=1-X;ctx.translate(0,70*X);drawSloganScene(lt);restore();}
+  // college logo drops onto the same floor the egg stood on
+  const dr=seg(lt,L0+.15,L0+.6);if(dr>0){
+    const lw=620,lh=lw*LOGO.height/LOGO.width,ground=665;
+    const land=L0+.6,sq=bump(lt,land,land+.07,land+.32);
+    const y=lerp(-lh-40,ground-lh,eIC(dr));const sx=1+.09*sq,sy=1-.12*sq;
+    const lift=clamp((ground-lh-y)/500);
+    save();ctx.globalAlpha=.13*(1-lift*.8);ctx.beginPath();ctx.ellipse(W/2,ground+14,lw*.46*(1-lift*.5),20*(1-lift*.5),0,0,Math.PI*2);fill(C.ink);restore();
+    save();ctx.translate(W/2,y+lh);ctx.scale(sx,sy);ctx.drawImage(LOGO,-lw/2,-lh,lw,lh);restore();
+  }
+  const c=eOC(seg(lt,L0+.9,L0+1.4));
+  txt('תקשורת חזותית',W/2,830+14*(1-c),56,700,C.ink,'center',c);
+}
+function drawSloganScene(lt){
   const t2=T_SLOG2-T_SLOG;
   // gulps
   let g=0;for(let i=0;i<15;i++){const te=1.7+i*.06+.38;g+=bump(lt,te,te+.06,te+.22);}
@@ -319,8 +335,7 @@ function drawSlogan(lt){
   const a=eOC(seg(lt,.1,.5)),o2=eIOC(seg(lt,t2,t2+.3)),b=eOC(seg(lt,t2+.25,t2+.6));
   txt('לומדים הכול.',W/2,880-30*o2,96,900,C.ink,'center',a*(1-o2));
   txt('יוצאים עם...?',W/2,880+20*(1-b),96,900,C.ink,'center',b);
-  const c=eOC(seg(lt,T_CREDIT-T_SLOG,T_CREDIT-T_SLOG+.6));
-  txt('תקשורת חזותית  ·  מכללת אמונה',W/2,1000,34,400,C.ink,'center',c*.6);
+
 }
 
 function render(t){
@@ -333,7 +348,7 @@ function render(t){
 }
 window.render=render;window.EVENTS=EVENTS;window.T_END=T_END;
 window.SCENES_EXPORT={scenes:FIELDS.map(f=>({k:f.k,start:f.start,dur:f.dur,tier:f.tier})),T_INTRO:T_FIELDS,T_CHAOS,T_WHITE:T_SIL,T_CONF,T_CONF2,T_SLOG,T_SLOG2,T_CREDIT,T_END};
-window.fontsReady=Promise.all(['400 40px Heebo','700 40px Heebo','900 40px Heebo','400 40px PlainSerif'].map(f=>document.fonts.load(f,'אבגUI')));
+window.fontsReady=Promise.all([LOGO.decode()].concat(['400 40px Heebo','700 40px Heebo','900 40px Heebo','400 40px PlainSerif'].map(f=>document.fonts.load(f,'אבגUI'))));
 if(!location.search.includes('capture')){window.fontsReady.then(()=>{const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%T_END);requestAnimationFrame(loop);})();});}
 </script>
 </body>

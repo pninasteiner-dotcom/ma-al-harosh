@@ -221,8 +221,11 @@ for e in D['events']:
             place(fx, t + j * .04, mar(n), .4)
     elif k == 'empty':
         place(fx, t, mar(84), .4); place(fx, t + .45, mar(79), .3)
-    elif k == 'end':
-        place(fx, t, mar(36, 3.5), .8); place(fx, t, mar(43, 3.5), .4)
+    elif k == 'end':  # logo lands: one kick + the home chord, resolving the whole piece
+        place(fx, t, kick(1.0)); place(fx, t, mar(36, 3.5), .8)
+        for j, n in enumerate((60, 64, 67, 72)):
+            place(fx, t + j * .05, mar(n), .45)
+        place(fx, t, pad([48, 55, 64, 72], 2.4, att=.05, rel=1.8), .9)
 
 mix = 0.6 * music + 0.75 * fx
 a, b = int(D['T_WHITE'] * SR), int(D['T_CONF2'] * SR)
