@@ -112,7 +112,7 @@ const FIELDS=[
 ];
 let cur=15.5;
 FIELDS.forEach(f=>{f.start=cur;f.tier=f.dur>=3?'slow':f.dur>=2?'medium':'fast';f.mi={slow:.5,medium:.32,fast:.22}[f.tier];f.mo={slow:.38,medium:.26,fast:.16}[f.tier];cur+=f.dur;});
-const T_FIELDS=15.5,T_CHAOS=cur,T_SIL=T_CHAOS+2.2,T_CONF=T_SIL+0.8,T_CONF2=T_CONF+2.0,T_SLOG=T_CONF2+3.9,T_SLOG2=T_SLOG+1.9,T_CREDIT=T_SLOG+3.8,T_END=T_SLOG+6.4;
+const T_FIELDS=15.5,T_CHAOS=cur,T_SIL=T_CHAOS+2.2,T_CONF=T_SIL+0.8,T_CONF2=T_CONF+2.2,T_SLOG=T_CONF2+3.7,T_SLOG2=T_SLOG+1.9,T_CREDIT=T_SLOG+3.8,T_END=T_SLOG+6.4;
 
 // per-field extra drawing. called inside body transform (origin = body centre) with a = detail alpha 0..1, lt = local time
 const DET={
@@ -184,7 +184,7 @@ FIELDS.forEach(f=>{const S=f.start,a=(dt,t,x)=>ev(S+dt,t,x);a(0,'morph',{tier:f.
    case 'tArt':a(.35,'pop',{p:1});a(.55,'swish');break;
    case 'tVC':for(let i=0;i<3;i++)a(.3+i*.13,'chalk');break;
   }});
-ev(T_CHAOS,'chaos',{d:T_SIL-T_CHAOS});ev(T_SIL,'cut');CW.forEach((d,i)=>ev(T_CONF2+d,'cword',{i}));ev(T_SLOG,'slogan');
+ev(T_CHAOS,'chaos',{d:T_SIL-T_CHAOS});ev(T_SIL,'cut');ev(T_CONF2,'drama');ev(T_SLOG,'slogan');
 for(let i=0;i<15;i++){ev(T_SLOG+.2+i*.035,'dot',{i});ev(T_SLOG+.9+i*.04+.3,'gulp',{i});}
 ev(T_SLOG2+.3,'crack',{i:0});ev(T_SLOG2+.45,'crack',{i:1});ev(T_SLOG2+.6,'crack',{i:2});ev(T_SLOG2+.85,'lid');ev(T_SLOG2+1.2,'empty');ev(T_CREDIT+.6,'end');
 
@@ -308,13 +308,13 @@ function drawChaos(lt){
 function drawConfess(t){
   clearBG();
   const z=1+.12*eIOC(seg(t,T_CONF,T_SLOG)); // slow push-in on the egg
-  const sag=eIOC(seg(t,T_CONF2+CW[2],T_CONF2+CW[2]+.9));
+  const sag=eIOC(seg(t,T_CONF2,T_CONF2+1.0));
   save();ctx.translate(960,665);ctx.scale(z,z);ctx.translate(-960,-665);body(SH.egg,C.white,{sx:1+.05*sag,sy:1-.08*sag});restore();
   const F='PlainSerif',y=LAY.conf;
-  if(t>=T_CONF)stxt('אבל מה שאני אף פעם לא עונה,',W/2,y[0],56,400,'#000','center',1,F);
-  const full='זה שגם לי באמת',part=t>=T_CONF2+CW[1]?full:'זה שגם לי';
-  if(t>=T_CONF2){const fw=tw(full,56,400,F);stxt(part,W/2+fw/2,y[1],56,400,'#000','right',1,F);}
-  if(t>=T_CONF2+CW[2]){const p=seg(t,T_CONF2+CW[2],T_CONF2+CW[2]+.5);save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(W/2,y[2]);const sc=lerp(1.08,1,eOC(p));ctx.scale(sc,sc);txt('אין מושג.',0,0,104,400,'#000','center',1,F);restore();}
+  // line 1 steps back when the real answer arrives
+  if(t>=T_CONF)stxt('אבל מה שאני אף פעם לא עונה,',W/2,y[0],52,400,'#000','center',lerp(1,.35,eOC(seg(t,T_CONF2,T_CONF2+.6))),F);
+  if(t>=T_CONF2){const p=eOC(seg(t,T_CONF2,T_CONF2+.9));const s2='זה שגם לי באמת אין מושג.';const fs=fitSize(s2,82,400,W-90,F);
+    save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(W/2,(y[1]+y[2])/2+10);const sc=lerp(1.06,1,p);ctx.scale(sc,sc);txt(s2,0,0,fs,400,'#000','center',1,F);restore();}
 }
 const ZZ=(()=>{const P=[];for(let i=0;i<=9;i++){P.push([-190+i*42,-35+(i%2?-24:20)]);}return P;})();
 const LOGO=new Image();LOGO.src='logo.png';

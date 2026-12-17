@@ -205,6 +205,13 @@ for e in D['events']:
         for n in (48, 55, 64):
             f = hz(n) * 2 ** (tb / d)
             place(music, t, .05 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (tb / d) ** 1.5)
+    elif k == 'drama':  # swell out of the silence, then a deep A-minor hit that rings
+        tb = tt(1.0); sw = sum(np.sin(2 * np.pi * hz(n) * tb) for n in (45, 52, 57, 60))
+        place(fx, t - 1.0, .09 * sw * (tb / 1.0) ** 2.5)
+        place(fx, t, kick(1.0)); place(fx, t + .02, kick(.6))
+        for n, g in ((21, .9), (33, 1.0), (45, .8), (52, .55), (57, .5), (60, .45), (64, .35)):
+            place(fx, t, mar(n, 5.0), g)
+        place(fx, t, pad([33, 45, 52, 57, 60, 64], 3.6, att=.02, rel=2.6), 1.6)
     elif k == 'cword':  # confession revealed in three beats, each lower; the last one lands hard
         i = e['i']
         if i == 0:
@@ -237,7 +244,7 @@ for e in D['events']:
         place(fx, t, pad([48, 55, 64, 72], 2.4, att=.05, rel=1.8), .9)
 
 mix = 0.6 * music + 0.75 * fx
-a, b = int(D['T_WHITE'] * SR), int(D['T_CONF2'] * SR)
+a, b = int(D['T_WHITE'] * SR), int((D['T_CONF2'] - 1.0) * SR)
 mix[a:b] = 0                      # hard cut to silence before the confession
 fo = int(1.2 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
 mix = np.tanh(mix * 1.3) / np.tanh(1.3)
