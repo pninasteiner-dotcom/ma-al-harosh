@@ -205,6 +205,15 @@ for e in D['events']:
         for n in (48, 55, 64):
             f = hz(n) * 2 ** (tb / d)
             place(music, t, .05 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (tb / d) ** 1.5)
+    elif k == 'cword':  # confession revealed in three beats, each lower; the last one lands hard
+        i = e['i']
+        if i == 0:
+            place(fx, t, mar(52, 2.5), .7)
+        elif i == 1:
+            place(fx, t, mar(45, 2.5), .8)
+        else:
+            place(fx, t, kick(.9)); place(fx, t, mar(36, 4.5), 1.0); place(fx, t, mar(24 + 12, 4.5), .4)
+            place(fx, t, pad([36, 43, 48], 3.6, att=.03, rel=2.8), 1.0)
     elif k == 'lownote':
         place(fx, t, mar(36, 4.0), 1.0); place(fx, t, mar(48, 4.0), .5)
         place(fx, t, pad([36, 43], 3.5, att=.05, rel=2.5), .8)

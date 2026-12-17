@@ -12,15 +12,24 @@
 @font-face{font-family:'Heebo';font-weight:900;src:url(fonts/heebo-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2199;}
 @font-face{font-family:'PlainSerif';font-weight:400;src:url(fonts/FreeSerif.ttf);}
 html,body{margin:0;background:#111;}
-canvas{display:block;width:100vw;max-width:calc(100vh*16/9);margin:auto;}
+canvas{display:block;max-width:100vw;max-height:100vh;margin:auto;}
 </style>
 </head>
 <body>
 <canvas id="c" width="1920" height="1080" dir="rtl"></canvas>
 
 <script>
-const W=1920,H=1080;
-const cv=document.getElementById('c');const ctx=cv.getContext('2d');
+const FMT=new URLSearchParams(location.search).get('fmt')||'169';
+// k = stage scale, sy = screen y of the egg centre; text rows are in screen pixels
+const LAY={
+ '169':{W:1920,H:1080,k:1,   sy:470,one:true, pY:880, eY:880, fs:84,narrY:890, conf:[790,870,985],slogY:880, creditY:830},
+ '916':{W:1080,H:1920,k:1.3, sy:800,one:false,pY:1330,eY:1445,fs:90,narrY:1360,conf:[1290,1375,1510],slogY:1380,creditY:1220},
+ '45': {W:1080,H:1350,k:1,   sy:520,one:false,pY:900, eY:1000,fs:80,narrY:930, conf:[860,940,1060],slogY:930, creditY:840},
+}[FMT];
+const W=LAY.W,H=LAY.H;
+const cv=document.getElementById('c');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
+function stage(){ctx.setTransform(LAY.k,0,0,LAY.k,W/2-960*LAY.k,LAY.sy-470*LAY.k);}
+const toScreen=(x,y)=>[W/2+(x-960)*LAY.k,LAY.sy+(y-470)*LAY.k];
 const C={ink:'#1B1B1F',red:'#FF4D3D',blue:'#2F5BFF',yellow:'#FFC531',green:'#1FB57A',pink:'#FF8FB8',purple:'#7B5CFF',orange:'#FF8A1F',teal:'#12B5C9',white:'#FFFFFF',grey:'#B9B2A6'};
 const BG='#EFE9DF';
 const PAL=[C.red,C.blue,C.yellow,C.green,C.pink,C.purple,C.orange,C.teal];
@@ -33,6 +42,7 @@ const eOB=t=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2
 const eIC=t=>t*t*t;
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 const bump=(t,a,p,b)=>t<a||t>b?0:t<p?eIOC((t-a)/(p-a)):1-eIOC((t-p)/(b-p));
+const CW=[0,.9,1.9]; // reveal times of: 'זה שגם לי' / 'באמת' / 'אין מושג.'
 const EVENTS=[];function ev(t,type,x){EVENTS.push(Object.assign({t:+t.toFixed(3),type},x||{}));}
 function mix(c1,c2,t){const h=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));const A=h(c1),B=h(c2);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],clamp(t)))).join(',')+')';}
 
@@ -44,6 +54,9 @@ function stroke(c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.l
 function poly(p){ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();}
 function font(s,w,f){return `${w} ${s}px ${f||'Heebo'}`;}
 function txt(s,x,y,size,weight,color,align,alpha,fam){if(alpha!=null&&alpha<=0)return;ctx.save();ctx.globalAlpha*=alpha==null?1:alpha;ctx.font=font(size,weight,fam);ctx.fillStyle=color;ctx.textAlign=align||'center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillText(s,x,y);ctx.restore();}
+function stxt(...a){save();ctx.setTransform(1,0,0,1,0,0);txt(...a);restore();}
+function clearBG(c){save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=c||BG;ctx.fillRect(0,0,W,H);restore();}
+function fitSize(s,size,weight,maxW,fam){const w=tw(s,size,weight,fam);return w>maxW?size*maxW/w:size;}
 function tw(s,size,weight,fam){ctx.font=font(size,weight,fam);return ctx.measureText(s).width;}
 function save(){ctx.save();}function restore(){ctx.restore();}
 
@@ -99,7 +112,7 @@ const FIELDS=[
 ];
 let cur=15.5;
 FIELDS.forEach(f=>{f.start=cur;f.tier=f.dur>=3?'slow':f.dur>=2?'medium':'fast';f.mi={slow:.5,medium:.32,fast:.22}[f.tier];f.mo={slow:.38,medium:.26,fast:.16}[f.tier];cur+=f.dur;});
-const T_FIELDS=15.5,T_CHAOS=cur,T_SIL=T_CHAOS+2.2,T_CONF=T_SIL+0.8,T_CONF2=T_CONF+2.3,T_SLOG=T_CONF+5.2,T_SLOG2=T_SLOG+3.0,T_CREDIT=T_SLOG+5.6,T_END=T_SLOG+8.2;
+const T_FIELDS=15.5,T_CHAOS=cur,T_SIL=T_CHAOS+2.2,T_CONF=T_SIL+0.8,T_CONF2=T_CONF+2.0,T_SLOG=T_CONF2+3.9,T_SLOG2=T_SLOG+1.9,T_CREDIT=T_SLOG+3.8,T_END=T_SLOG+6.4;
 
 // per-field extra drawing. called inside body transform (origin = body centre) with a = detail alpha 0..1, lt = local time
 const DET={
@@ -171,15 +184,15 @@ FIELDS.forEach(f=>{const S=f.start,a=(dt,t,x)=>ev(S+dt,t,x);a(0,'morph',{tier:f.
    case 'tArt':a(.35,'pop',{p:1});a(.55,'swish');break;
    case 'tVC':for(let i=0;i<3;i++)a(.3+i*.13,'chalk');break;
   }});
-ev(T_CHAOS,'chaos',{d:T_SIL-T_CHAOS});ev(T_SIL,'cut');ev(T_CONF2,'lownote');ev(T_SLOG,'slogan');
-for(let i=0;i<15;i++){ev(T_SLOG+.3+i*.06,'dot',{i});ev(T_SLOG+1.7+i*.06+.38,'gulp',{i});}
-ev(T_SLOG2+.5,'crack',{i:0});ev(T_SLOG2+.8,'crack',{i:1});ev(T_SLOG2+1.1,'crack',{i:2});ev(T_SLOG2+1.5,'lid');ev(T_SLOG2+1.95,'empty');ev(T_CREDIT+.6,'end');
+ev(T_CHAOS,'chaos',{d:T_SIL-T_CHAOS});ev(T_SIL,'cut');CW.forEach((d,i)=>ev(T_CONF2+d,'cword',{i}));ev(T_SLOG,'slogan');
+for(let i=0;i<15;i++){ev(T_SLOG+.2+i*.035,'dot',{i});ev(T_SLOG+.9+i*.04+.3,'gulp',{i});}
+ev(T_SLOG2+.3,'crack',{i:0});ev(T_SLOG2+.45,'crack',{i:1});ev(T_SLOG2+.6,'crack',{i:2});ev(T_SLOG2+.85,'lid');ev(T_SLOG2+1.2,'empty');ev(T_CREDIT+.6,'end');
 
 /* ---------- intro ---------- */
 function hopX(t,t0,t1,x0,x1,n,h){const p=seg(t,t0,t1);if(t<t0||t>t1)return{x:t<t0?x0:x1,y:0,sx:1,sy:1};const u=p*n,v=u-Math.floor(u);
   const land=Math.min(v,1-v);const sq=land<.12?1-land/.12:0;return{x:lerp(x0,x1,eIOC(p)),y:-h*4*v*(1-v),sx:1+.12*sq,sy:1-.14*sq};}
 function drawIntro(t){
-  ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  clearBG();
   const sp=(ts,d)=>t>ts&&t<ts+d?Math.sin((t-ts)/d*Math.PI*4)*.035*(1-(t-ts)/d):0;
   // ---- asker (blue) ----
   let A={x:2200,y:0,sx:1,sy:1,rot:0};
@@ -203,22 +216,24 @@ function drawIntro(t){
   body(SH.egg,C.blue,{x:A.x,y:470+A.y,sx:A.sx,sy:A.sy,rot:A.rot});
   body(SH.egg,C.white,{x:M.x,y:470+M.y,sx:M.sx,sy:M.sy,rot:M.rot});
   // ---- dialogue: one speaker at a time, colour + pointer = who speaks ----
-  const say=(s,x,y,col,a,al,ptr)=>{if(a<=0||al<=0)return;save();ctx.globalAlpha=clamp(a*1.5)*al;ctx.translate(x,y);const k=clamp(a,0,1.2);ctx.scale(lerp(.7,1,k),lerp(.7,1,k));
-    txt(s,0,0,66,700,col,'center');if(ptr){poly([[-16,46],[16,46],[0,70]]);fill(col);}restore();};
+  const say=(s,x,y,col,a,al,ptr)=>{if(a<=0||al<=0)return;const[px,py]=toScreen(x,y);const fs=fitSize(s,66,700,W-80);const w=tw(s,fs,700);
+    const cx=clamp(px,w/2+40,W-w/2-40);save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=clamp(a*1.5)*al;ctx.translate(cx,py);const k=clamp(a,0,1.2);ctx.scale(lerp(.7,1,k),lerp(.7,1,k));
+    txt(s,0,0,fs,700,col,'center');if(ptr){const o=px-cx;poly([[o-16,46],[o+16,46],[o,70]]);fill(col);}restore();};
   const ap=(a,b)=>eOB(seg(t,a,b)),fade=(a,b)=>1-seg(t,a,b);
   if(t>2.7)say('מה את לומדת?',ASK0,175,C.blue,ap(2.75,3.05),fade(6.3,6.55),1);
   if(t>6.7)say('תקשורת חזותית.',ME0,195,C.ink,ap(6.75,7.05),fade(10.6,10.85),1);
   if(t>10.9)say('מגניב.',ASK0,95,C.blue,ap(11.0,11.3),fade(14.1,14.35),0);
   if(t>11.75)say('אבל מה עושים עם זה אחר כך?',ASK0,175,C.blue,ap(11.8,12.1),fade(14.1,14.35),1);
   // ---- written narration (inner voice, same plain font as the confession) ----
-  const narr=(s,a,b)=>{const al=eOC(seg(t,a,a+.35))*(1-seg(t,b-.3,b));if(al>0)txt(s,W/2,890,54,400,'#000','center',al,'PlainSerif');};
+  const narr=(s,a,b)=>{const al=eOC(seg(t,a,a+.35))*(1-seg(t,b-.3,b));if(al<=0)return;const fs=54;if(tw(s,fs,400,'PlainSerif')<=W-120){stxt(s,W/2,LAY.narrY,fs,400,'#000','center',al,'PlainSerif');return;}
+    const ws=s.split(' '),h=Math.ceil(ws.length/2);stxt(ws.slice(0,h).join(' '),W/2,LAY.narrY-34,fs,400,'#000','center',al,'PlainSerif');stxt(ws.slice(h).join(' '),W/2,LAY.narrY+34,fs,400,'#000','center',al,'PlainSerif');};
   narr('כששואלים אותי מה אני לומדת,',.9,4.2);
   narr('אני לוקחת נשימה עמוקה,',4.3,6.45);
   narr('עונה,',6.5,8.5);
   narr('ומכינה את עצמי לשאלה השנואה הבאה...',8.6,10.9);
 }
 /* ---------- fields ---------- */
-function lineLayout(end){const wp=tw(PREFIX,84,400),sp=tw(' ',84,400),we=tw(end,84,900);const total=wp+sp+we;const right=W/2+total/2;return{right,endRight:right-wp-sp};}
+function lineLayout(end){const wp=tw(PREFIX,LAY.fs,400),sp=tw(' ',LAY.fs,400),we=tw(end,LAY.fs,900);const total=wp+sp+we;const right=W/2+total/2;return{right,endRight:right-wp-sp};}
 function drawLine(prefixRight,end,endRight,ea,yo){
   txt(PREFIX,prefixRight,880,84,400,C.ink,'right');
   if(end&&ea>0)txt(end,endRight,880+yo,84,900,C.ink,'right',ea);
@@ -226,7 +241,7 @@ function drawLine(prefixRight,end,endRight,ea,yo){
 function fieldState(f,lt){const d=f.dur;const m=Math.min(eIOC(seg(lt,0,f.mi)),1-eIOC(seg(lt,d-f.mo,d)));
   const a=clamp(seg(lt,f.mi*.8,f.mi+.15)*(1-seg(lt,d-f.mo-.08,d-f.mo+.04)));return{m,a};}
 function drawField(f,lt,i){
-  ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  clearBG();
   const {m,a}=fieldState(f,lt);
   const squish=Math.sin(Math.PI*seg(lt,f.mi*.5,f.mi*1.5))*.07;
   const o={x:960,y:470,sx:1+squish,sy:1-squish,rot:0,alpha:1,shadow:1};
@@ -258,7 +273,7 @@ function drawField(f,lt,i){
     if(DET[k]&&a>0&&k!=='callig')DET[k](a,lt,f);};
   body(r,col,o);
   if(k==='callig'&&a>0){save();ctx.translate(960,470);DET.callig(a,lt,f);restore();}
-  if(k==='photo'){const fl=seg(lt,1.65,2.05);if(fl>0&&fl<1){ctx.fillStyle=`rgba(255,255,255,${.9*(1-eOC(fl))})`;ctx.fillRect(0,0,W,H);}}
+  if(k==='photo'){const fl=seg(lt,1.65,2.05);if(fl>0&&fl<1){clearBG(`rgba(255,255,255,${.9*(1-eOC(fl))})`);}}
   if(k==='ui'){const mv=eIOC(seg(lt,.28,.6));const cx=lerp(1320,1010,mv),cy=lerp(760,500,mv);const ca=clamp(a*1.5);
     const rp=seg(lt,.66,1.0);if(rp>0&&rp<1){save();ctx.globalAlpha=1-rp;circ(1010,490,30+110*eOC(rp));stroke(C.blue,5);restore();}
     if(ca>0){save();ctx.globalAlpha=ca;ctx.translate(cx,cy);ctx.scale(1.4,1.4);poly([[0,0],[0,62],[16,48],[28,74],[40,68],[28,44],[48,44]]);fill(C.ink);ctx.lineWidth=3;ctx.strokeStyle=C.white;ctx.stroke();restore();}}
@@ -266,14 +281,16 @@ function drawField(f,lt,i){
   const L=lineLayout(f.end);const P=i>0?lineLayout(FIELDS[i-1].end):L;
   const pr=lerp(P.right,L.right,eIOC(seg(lt,0,Math.min(.35,f.dur*.3))));const pa=i==0?eOC(seg(lt,.0,.4)):1;
   const ea=eOC(seg(lt,.12,.12+Math.min(.3,f.dur*.25)))*(1-seg(lt,f.dur-.1,f.dur));
-  save();ctx.globalAlpha=pa;txt(PREFIX,pr,880+(1-pa)*20,84,400,C.ink,'right');restore();
-  txt(f.end,pr-(L.right-L.endRight),880+16*(1-ea),84,900,C.ink,'right',ea);
+  if(LAY.one){save();ctx.globalAlpha=pa;stxt(PREFIX,pr,LAY.pY+(1-pa)*20,LAY.fs,400,C.ink,'right');restore();
+    stxt(f.end,pr-(L.right-L.endRight),LAY.eY+16*(1-ea),LAY.fs,900,C.ink,'right',ea);}
+  else{stxt(PREFIX,W/2,LAY.pY+(1-pa)*20,LAY.fs,400,C.ink,'center',pa);
+    stxt(f.end,W/2,LAY.eY+16*(1-ea),fitSize(f.end,LAY.fs,900,W-90),900,C.ink,'center',ea);}
 }
 function fieldStateGhost(f,lt){const {m}=fieldState(f,lt);const p=seg(lt,f.mi,f.dur-f.mo);if(p<=0||p>=1)return null;const u=p*3,kk=Math.floor(u),v=u-kk;const hgt=260*Math.pow(.62,kk);return{x:960+lerp(-240,240,p)*m,y:470-hgt*4*v*(1-v)};}
 
 /* ---------- chaos ---------- */
 function drawChaos(lt){
-  ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);const D=T_SIL-T_CHAOS,tt=lt/D;
+  clearBG();const D=T_SIL-T_CHAOS,tt=lt/D;
   const ph=lt*5+lt*lt*4.5;const i0=Math.floor(ph)%15,i1=(i0+1)%15,fr=ph-Math.floor(ph);
   const A=FIELDS[i0],B=FIELDS[i1];const r=lerpShape(SH[A.shape],SH[B.shape],eIOC(clamp(fr*1.6)));const col=fr<.5?A.col:B.col;
   const sh=18*tt*tt;const jx=(rnd(Math.floor(lt*40))-.5)*sh*2,jy=(rnd(Math.floor(lt*40)+7)-.5)*sh*2;
@@ -283,19 +300,26 @@ function drawChaos(lt){
     if(j%3==0){circ(0,0,s);ctx.fill();}else if(j%3==1)ctx.fillRect(-s,-s,2*s,2*s);else{poly([[0,-s],[s,s*.8],[-s,s*.8]]);ctx.fill();}restore();}
   body(r,col==C.white?C.white:col,{x:960+jx,y:470+jy,sx:1+.05*Math.sin(lt*50)*tt,sy:1-.05*Math.sin(lt*50)*tt});
   const L=lineLayout(FIELDS[i0].end);
-  txt(PREFIX,L.right,880,84,400,C.ink,'right');txt(FIELDS[i0].end,L.endRight,880,84,900,C.ink,'right');
+  if(LAY.one){stxt(PREFIX,L.right,LAY.pY,LAY.fs,400,C.ink,'right');stxt(FIELDS[i0].end,L.endRight,LAY.eY,LAY.fs,900,C.ink,'right');}
+  else{stxt(PREFIX,W/2,LAY.pY,LAY.fs,400,C.ink,'center');stxt(FIELDS[i0].end,W/2,LAY.eY,fitSize(FIELDS[i0].end,LAY.fs,900,W-90),900,C.ink,'center');}
 }
 
 /* ---------- confession + slogan ---------- */
 function drawConfess(t){
-  ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);body(SH.egg,C.white,{});
-  if(t>=T_CONF)txt('אבל מה שאני אף פעם לא עונה,',W/2,830,56,400,'#000','center',1,'PlainSerif');
-  if(t>=T_CONF2)txt('זה שגם לי באמת אין מושג.',W/2,910,56,400,'#000','center',1,'PlainSerif');
+  clearBG();
+  const z=1+.12*eIOC(seg(t,T_CONF,T_SLOG)); // slow push-in on the egg
+  const sag=eIOC(seg(t,T_CONF2+CW[2],T_CONF2+CW[2]+.9));
+  save();ctx.translate(960,665);ctx.scale(z,z);ctx.translate(-960,-665);body(SH.egg,C.white,{sx:1+.05*sag,sy:1-.08*sag});restore();
+  const F='PlainSerif',y=LAY.conf;
+  if(t>=T_CONF)stxt('אבל מה שאני אף פעם לא עונה,',W/2,y[0],56,400,'#000','center',1,F);
+  const full='זה שגם לי באמת',part=t>=T_CONF2+CW[1]?full:'זה שגם לי';
+  if(t>=T_CONF2){const fw=tw(full,56,400,F);stxt(part,W/2+fw/2,y[1],56,400,'#000','right',1,F);}
+  if(t>=T_CONF2+CW[2]){const p=seg(t,T_CONF2+CW[2],T_CONF2+CW[2]+.5);save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(W/2,y[2]);const sc=lerp(1.08,1,eOC(p));ctx.scale(sc,sc);txt('אין מושג.',0,0,104,400,'#000','center',1,F);restore();}
 }
 const ZZ=(()=>{const P=[];for(let i=0;i<=9;i++){P.push([-190+i*42,-35+(i%2?-24:20)]);}return P;})();
 const LOGO=new Image();LOGO.src='logo.png';
 function drawSlogan(lt){
-  ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  clearBG();
   const L0=T_CREDIT-T_SLOG;const X=eIOC(seg(lt,L0-.1,L0+.35));
   if(X<1){save();ctx.globalAlpha=1-X;ctx.translate(0,70*X);drawSloganScene(lt);restore();}
   // college logo drops onto the same floor the egg stood on
@@ -304,22 +328,22 @@ function drawSlogan(lt){
     const land=L0+.6,sq=bump(lt,land,land+.07,land+.32);
     const y=lerp(-lh-40,ground-lh,eIC(dr));const sx=1+.09*sq,sy=1-.12*sq;
     const lift=clamp((ground-lh-y)/500);
-    save();ctx.globalAlpha=.13*(1-lift*.8);ctx.beginPath();ctx.ellipse(W/2,ground+14,lw*.46*(1-lift*.5),20*(1-lift*.5),0,0,Math.PI*2);fill(C.ink);restore();
-    save();ctx.translate(W/2,y+lh);ctx.scale(sx,sy);ctx.drawImage(LOGO,-lw/2,-lh,lw,lh);restore();
+    save();ctx.globalAlpha=.13*(1-lift*.8);ctx.beginPath();ctx.ellipse(960,ground+14,lw*.46*(1-lift*.5),20*(1-lift*.5),0,0,Math.PI*2);fill(C.ink);restore();
+    save();ctx.translate(960,y+lh);ctx.scale(sx,sy);ctx.drawImage(LOGO,-lw/2,-lh,lw,lh);restore();
   }
   const c=eOC(seg(lt,L0+.9,L0+1.4));
-  txt('תקשורת חזותית',W/2,830+14*(1-c),56,700,C.ink,'center',c);
+  stxt('תקשורת חזותית',W/2,LAY.creditY+14*(1-c),56,700,C.ink,'center',c);
 }
 function drawSloganScene(lt){
   const t2=T_SLOG2-T_SLOG;
   // gulps
-  let g=0;for(let i=0;i<15;i++){const te=1.7+i*.06+.38;g+=bump(lt,te,te+.06,te+.22);}
-  const crackT=lt-t2;const shake=crackT>.4&&crackT<1.4?Math.sin(crackT*70)*.02:0;
-  const lid=eOC(seg(crackT,1.5,2.0));
+  let g=0;for(let i=0;i<15;i++){const te=.9+i*.04+.3;g+=bump(lt,te,te+.06,te+.22);}
+  const crackT=lt-t2;const shake=crackT>.2&&crackT<.9?Math.sin(crackT*70)*.02:0;
+  const lid=eOC(seg(crackT,.85,1.2));
   const o={sx:1+.05*g,sy:1-.04*g,rot:shake};
-  if(crackT<.45){body(SH.egg,C.white,o);}
+  if(crackT<.25){body(SH.egg,C.white,o);}
   else{
-    const q=seg(crackT,.45,1.25);const n=Math.max(1,Math.floor(q*(ZZ.length-1)));
+    const q=seg(crackT,.25,.7);const n=Math.max(1,Math.floor(q*(ZZ.length-1)));
     if(lid<=0){body(SH.egg,C.white,Object.assign({},o,{after:()=>{ctx.beginPath();ctx.moveTo(ZZ[0][0],ZZ[0][1]);for(let i=1;i<=n;i++)ctx.lineTo(ZZ[i][0],ZZ[i][1]);stroke(C.ink,5);}}));}
     else{
       const below=[...ZZ,[400,600],[-400,600]],above=[...ZZ,[400,-600],[-400,-600]];
@@ -330,16 +354,16 @@ function drawSloganScene(lt){
     }
   }
   // dots orbit & get swallowed
-  for(let i=0;i<15;i++){const ap=eOB(seg(lt,.3+i*.06,.5+i*.06));if(ap<=0)continue;const te=1.7+i*.06;const sw=eIC(seg(lt,te,te+.38));if(sw>=1)continue;
+  for(let i=0;i<15;i++){const ap=eOB(seg(lt,.2+i*.035,.4+i*.035));if(ap<=0)continue;const te=.9+i*.04;const sw=eIC(seg(lt,te,te+.3));if(sw>=1)continue;
     const an=i/15*Math.PI*2+lt*.9;const rx=lerp(360,0,sw),ry=lerp(250,0,sw);circ(960+Math.cos(an)*rx,470+Math.sin(an)*ry,17*ap*(1-sw*.6));fill(PAL[i%8]);}
-  const a=eOC(seg(lt,.1,.5)),o2=eIOC(seg(lt,t2,t2+.3)),b=eOC(seg(lt,t2+.25,t2+.6));
-  txt('לומדים הכול.',W/2,880-30*o2,96,900,C.ink,'center',a*(1-o2));
-  txt('יוצאים עם...?',W/2,880+20*(1-b),96,900,C.ink,'center',b);
+  const a=eOC(seg(lt,.05,.35)),o2=eIOC(seg(lt,t2,t2+.25)),b=eOC(seg(lt,t2+.2,t2+.5));const X=eIOC(seg(lt,T_CREDIT-T_SLOG-.1,T_CREDIT-T_SLOG+.35));
+  stxt('לומדים הכול.',W/2,LAY.slogY-30*o2,96,900,C.ink,'center',a*(1-o2)*(1-X));
+  stxt('יוצאים עם...?',W/2,LAY.slogY+20*(1-b),96,900,C.ink,'center',b*(1-X));
 
 }
 
 function render(t){
-  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;clearBG();stage();
   if(t<T_FIELDS)return drawIntro(t);
   if(t<T_CHAOS){const i=FIELDS.findIndex(f=>t<f.start+f.dur);return drawField(FIELDS[i],t-FIELDS[i].start,i);}
   if(t<T_SIL)return drawChaos(t-T_CHAOS);
